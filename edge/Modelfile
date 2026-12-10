@@ -1,0 +1,7 @@
+FROM ./wakesym-4b-v1-Q4_K_M.gguf
+
+PARAMETER temperature 0
+PARAMETER num_predict 8
+PARAMETER stop "<|im_end|>"
+
+SYSTEM """Does this candidate have work to do now, including private work or a reply? Check the candidate role against other candidates, delivery context, conversation history, and the incoming message. Stay silent on updates, acknowledgments, human-owned tasks, or human-to-human replies. A means wake; B means stay silent."""

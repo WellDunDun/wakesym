@@ -1,0 +1,5794 @@
+{
+  "wake_archive_silent_roles": {
+    "suite": "wake_archive_silent_roles",
+    "test_split": "confirmation",
+    "k_candidates": 2,
+    "dev_false_budget": 0,
+    "models": {
+      "prev_agent_qmark": {
+        "metrics": {
+          "total": 240,
+          "scorable": 219,
+          "positive": 10,
+          "unpos": 10,
+          "caught": 0,
+          "all_caught": 0,
+          "quiet": 209,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 209,
+          "slot0_recall": "0/6",
+          "slot1_recall": "0/4"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 112,
+            "positive": 0,
+            "unpos": 0,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 112,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 112,
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          },
+          "Slack": {
+            "total": 120,
+            "scorable": 107,
+            "positive": 10,
+            "unpos": 10,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 97,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 97,
+            "slot0_recall": "0/6",
+            "slot1_recall": "0/4"
+          }
+        }
+      },
+      "jev": {
+        "metrics": {
+          "total": 240,
+          "scorable": 219,
+          "positive": 10,
+          "unpos": 10,
+          "caught": 0,
+          "all_caught": 0,
+          "quiet": 209,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 209,
+          "slot0_recall": "0/6",
+          "slot1_recall": "0/4"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 112,
+            "positive": 0,
+            "unpos": 0,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 112,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 112,
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          },
+          "Slack": {
+            "total": 120,
+            "scorable": 107,
+            "positive": 10,
+            "unpos": 10,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 97,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 97,
+            "slot0_recall": "0/6",
+            "slot1_recall": "0/4"
+          }
+        },
+        "roi": {
+          "n": 240,
+          "wall_s": 0.0,
+          "p50_ms": 196.5,
+          "p95_ms": 310.1,
+          "input_tokens": 318622,
+          "output_tokens": 32880,
+          "est_usd": 0.0134,
+          "usd_per_1k": 0.0558
+        }
+      },
+      "base_flat": {
+        "threshold": 0.9999077320098878,
+        "metrics": {
+          "total": 240,
+          "scorable": 219,
+          "positive": 10,
+          "unpos": 10,
+          "caught": 0,
+          "all_caught": 0,
+          "quiet": 209,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 209,
+          "slot0_recall": "0/6",
+          "slot1_recall": "0/4"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 112,
+            "positive": 0,
+            "unpos": 0,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 112,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 112,
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          },
+          "Slack": {
+            "total": 120,
+            "scorable": 107,
+            "positive": 10,
+            "unpos": 10,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 97,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 97,
+            "slot0_recall": "0/6",
+            "slot1_recall": "0/4"
+          }
+        },
+        "roi": {
+          "n": 240,
+          "wall_s": 174.6,
+          "p50_ms": 2094.7,
+          "p95_ms": 2995.7,
+          "input_tokens": 265900,
+          "output_tokens": 480,
+          "est_usd": 0.0401,
+          "usd_per_1k": 0.1672
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.999538540840149,
+          "caught": 1,
+          "falsewake": 0
+        }
+      },
+      "base_sym": {
+        "threshold": 0.999828338623047,
+        "metrics": {
+          "total": 240,
+          "scorable": 219,
+          "positive": 10,
+          "unpos": 10,
+          "caught": 0,
+          "all_caught": 0,
+          "quiet": 209,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 209,
+          "slot0_recall": "0/6",
+          "slot1_recall": "0/4"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 112,
+            "positive": 0,
+            "unpos": 0,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 112,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 112,
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          },
+          "Slack": {
+            "total": 120,
+            "scorable": 107,
+            "positive": 10,
+            "unpos": 10,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 97,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 97,
+            "slot0_recall": "0/6",
+            "slot1_recall": "0/4"
+          }
+        },
+        "roi": {
+          "n": 240,
+          "wall_s": 76.4,
+          "p50_ms": 2705.2,
+          "p95_ms": 2917.4,
+          "input_tokens": 270124,
+          "output_tokens": 480,
+          "est_usd": 0.0408,
+          "usd_per_1k": 0.1698
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9985955357551576,
+          "caught": 1,
+          "falsewake": 0
+        }
+      },
+      "qwen4b_base_flat": {
+        "threshold": 0.6076632142066957,
+        "metrics": {
+          "total": 240,
+          "scorable": 219,
+          "positive": 10,
+          "unpos": 10,
+          "caught": 0,
+          "all_caught": 0,
+          "quiet": 209,
+          "falsewake": 2,
+          "extras": 3,
+          "exact": 207,
+          "slot0_recall": "0/6",
+          "slot1_recall": "0/4"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 112,
+            "positive": 0,
+            "unpos": 0,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 112,
+            "falsewake": 2,
+            "extras": 3,
+            "exact": 110,
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          },
+          "Slack": {
+            "total": 120,
+            "scorable": 107,
+            "positive": 10,
+            "unpos": 10,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 97,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 97,
+            "slot0_recall": "0/6",
+            "slot1_recall": "0/4"
+          }
+        },
+        "roi": {
+          "n": 240,
+          "wall_s": 82.3,
+          "p50_ms": 2801.5,
+          "p95_ms": 2976.7,
+          "input_tokens": 222860,
+          "output_tokens": 480,
+          "est_usd": 0.0336,
+          "usd_per_1k": 0.1402
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "falsewake": [
+            0.0,
+            0.0239
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.6224593520164491,
+          "caught": 0,
+          "falsewake": 0
+        }
+      },
+      "qwen4b_base_sym": {
+        "threshold": 0.40733343362808233,
+        "metrics": {
+          "total": 240,
+          "scorable": 219,
+          "positive": 10,
+          "unpos": 10,
+          "caught": 0,
+          "all_caught": 0,
+          "quiet": 209,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 209,
+          "slot0_recall": "0/6",
+          "slot1_recall": "0/4"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 112,
+            "positive": 0,
+            "unpos": 0,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 112,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 112,
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          },
+          "Slack": {
+            "total": 120,
+            "scorable": 107,
+            "positive": 10,
+            "unpos": 10,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 97,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 97,
+            "slot0_recall": "0/6",
+            "slot1_recall": "0/4"
+          }
+        },
+        "roi": {
+          "n": 240,
+          "wall_s": 82.0,
+          "p50_ms": 2836.1,
+          "p95_ms": 3206.2,
+          "input_tokens": 229580,
+          "output_tokens": 480,
+          "est_usd": 0.0347,
+          "usd_per_1k": 0.1444
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.40733343362808233,
+          "caught": 0,
+          "falsewake": 0
+        }
+      },
+      "inkling_small_sym": {
+        "threshold": 0.8164986968040467,
+        "metrics": {
+          "total": 240,
+          "scorable": 219,
+          "positive": 10,
+          "unpos": 10,
+          "caught": 2,
+          "all_caught": 2,
+          "quiet": 209,
+          "falsewake": 7,
+          "extras": 7,
+          "exact": 204,
+          "slot0_recall": "2/6",
+          "slot1_recall": "0/4"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 112,
+            "positive": 0,
+            "unpos": 0,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 112,
+            "falsewake": 2,
+            "extras": 2,
+            "exact": 110,
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          },
+          "Slack": {
+            "total": 120,
+            "scorable": 107,
+            "positive": 10,
+            "unpos": 10,
+            "caught": 2,
+            "all_caught": 2,
+            "quiet": 97,
+            "falsewake": 5,
+            "extras": 5,
+            "exact": 94,
+            "slot0_recall": "2/6",
+            "slot1_recall": "0/4"
+          }
+        },
+        "roi": {
+          "n": 240,
+          "wall_s": 74.4,
+          "p50_ms": 2418.5,
+          "p95_ms": 3053.0,
+          "input_tokens": 270124,
+          "output_tokens": 480,
+          "est_usd": 0.0815,
+          "usd_per_1k": 0.3397
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0,
+            0.5
+          ],
+          "falsewake": [
+            0.0144,
+            0.0622
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9097021222114564,
+          "caught": 2,
+          "falsewake": 0
+        }
+      },
+      "qwen397b_sym": {
+        "threshold": 0.8596637248992921,
+        "metrics": {
+          "total": 240,
+          "scorable": 219,
+          "positive": 10,
+          "unpos": 10,
+          "caught": 6,
+          "all_caught": 6,
+          "quiet": 209,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 215,
+          "slot0_recall": "3/6",
+          "slot1_recall": "3/4"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 112,
+            "positive": 0,
+            "unpos": 0,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 112,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 112,
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          },
+          "Slack": {
+            "total": 120,
+            "scorable": 107,
+            "positive": 10,
+            "unpos": 10,
+            "caught": 6,
+            "all_caught": 6,
+            "quiet": 97,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 103,
+            "slot0_recall": "3/6",
+            "slot1_recall": "3/4"
+          }
+        },
+        "roi": {
+          "n": 240,
+          "wall_s": 82.0,
+          "p50_ms": 2803.3,
+          "p95_ms": 3045.7,
+          "input_tokens": 229580,
+          "output_tokens": 480,
+          "est_usd": 0.1155,
+          "usd_per_1k": 0.4813
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.3,
+            0.9
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.7662936449050904,
+          "caught": 7,
+          "falsewake": 0
+        }
+      },
+      "wake_binary_v1": {
+        "threshold": 0.9744510054588319,
+        "metrics": {
+          "total": 240,
+          "scorable": 219,
+          "positive": 10,
+          "unpos": 10,
+          "caught": 4,
+          "all_caught": 4,
+          "quiet": 209,
+          "falsewake": 2,
+          "extras": 2,
+          "exact": 211,
+          "slot0_recall": "4/6",
+          "slot1_recall": "0/4"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 112,
+            "positive": 0,
+            "unpos": 0,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 112,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 112,
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          },
+          "Slack": {
+            "total": 120,
+            "scorable": 107,
+            "positive": 10,
+            "unpos": 10,
+            "caught": 4,
+            "all_caught": 4,
+            "quiet": 97,
+            "falsewake": 2,
+            "extras": 2,
+            "exact": 99,
+            "slot0_recall": "4/6",
+            "slot1_recall": "0/4"
+          }
+        },
+        "roi": {
+          "n": 240,
+          "wall_s": 170.7,
+          "p50_ms": 1990.6,
+          "p95_ms": 2916.1,
+          "input_tokens": 265900,
+          "output_tokens": 480,
+          "est_usd": 0.0401,
+          "usd_per_1k": 0.1672
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.1,
+            0.7
+          ],
+          "falsewake": [
+            0.0,
+            0.0239
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9886462688446046,
+          "caught": 3,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 240,
+            "decision_flips": 17,
+            "flip_rate": 0.0708,
+            "max_prob_delta": 0.993979,
+            "permuted_metrics": {
+              "total": 240,
+              "scorable": 219,
+              "positive": 10,
+              "unpos": 10,
+              "caught": 4,
+              "all_caught": 4,
+              "quiet": 209,
+              "falsewake": 3,
+              "extras": 3,
+              "exact": 210,
+              "slot0_recall": "0/6",
+              "slot1_recall": "4/4"
+            }
+          }
+        }
+      },
+      "wake_order_aug_v2": {
+        "threshold": 0.8930214643478395,
+        "metrics": {
+          "total": 240,
+          "scorable": 219,
+          "positive": 10,
+          "unpos": 10,
+          "caught": 0,
+          "all_caught": 0,
+          "quiet": 209,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 209,
+          "slot0_recall": "0/6",
+          "slot1_recall": "0/4"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 112,
+            "positive": 0,
+            "unpos": 0,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 112,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 112,
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          },
+          "Slack": {
+            "total": 120,
+            "scorable": 107,
+            "positive": 10,
+            "unpos": 10,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 97,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 97,
+            "slot0_recall": "0/6",
+            "slot1_recall": "0/4"
+          }
+        },
+        "roi": {
+          "n": 240,
+          "wall_s": 62.2,
+          "p50_ms": 2494.9,
+          "p95_ms": 2948.3,
+          "input_tokens": 264126,
+          "output_tokens": 480,
+          "est_usd": 0.0399,
+          "usd_per_1k": 0.1661
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.4927763938903809,
+          "caught": 3,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 240,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.577561,
+            "permuted_metrics": {
+              "total": 240,
+              "scorable": 219,
+              "positive": 10,
+              "unpos": 10,
+              "caught": 0,
+              "all_caught": 0,
+              "quiet": 209,
+              "falsewake": 0,
+              "extras": 0,
+              "exact": 209,
+              "slot0_recall": "0/6",
+              "slot1_recall": "0/4"
+            }
+          }
+        }
+      },
+      "wake_sym_v2": {
+        "threshold": 0.998912811279297,
+        "metrics": {
+          "total": 240,
+          "scorable": 219,
+          "positive": 10,
+          "unpos": 10,
+          "caught": 7,
+          "all_caught": 7,
+          "quiet": 209,
+          "falsewake": 2,
+          "extras": 2,
+          "exact": 214,
+          "slot0_recall": "4/6",
+          "slot1_recall": "3/4"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 112,
+            "positive": 0,
+            "unpos": 0,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 112,
+            "falsewake": 1,
+            "extras": 1,
+            "exact": 111,
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          },
+          "Slack": {
+            "total": 120,
+            "scorable": 107,
+            "positive": 10,
+            "unpos": 10,
+            "caught": 7,
+            "all_caught": 7,
+            "quiet": 97,
+            "falsewake": 1,
+            "extras": 1,
+            "exact": 103,
+            "slot0_recall": "4/6",
+            "slot1_recall": "3/4"
+          }
+        },
+        "roi": {
+          "n": 240,
+          "wall_s": 63.1,
+          "p50_ms": 2746.5,
+          "p95_ms": 2995.1,
+          "input_tokens": 270124,
+          "output_tokens": 480,
+          "est_usd": 0.0408,
+          "usd_per_1k": 0.1698
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.4,
+            1.0
+          ],
+          "falsewake": [
+            0.0,
+            0.0239
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9998316764831544,
+          "caught": 6,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 240,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 240,
+              "scorable": 219,
+              "positive": 10,
+              "unpos": 10,
+              "caught": 7,
+              "all_caught": 7,
+              "quiet": 209,
+              "falsewake": 2,
+              "extras": 2,
+              "exact": 214,
+              "slot0_recall": "4/6",
+              "slot1_recall": "3/4"
+            }
+          }
+        }
+      },
+      "mini_sym_s42": {
+        "threshold": 0.9122714400291444,
+        "metrics": {
+          "total": 240,
+          "scorable": 219,
+          "positive": 10,
+          "unpos": 10,
+          "caught": 8,
+          "all_caught": 8,
+          "quiet": 209,
+          "falsewake": 2,
+          "extras": 2,
+          "exact": 215,
+          "slot0_recall": "4/6",
+          "slot1_recall": "4/4"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 112,
+            "positive": 0,
+            "unpos": 0,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 112,
+            "falsewake": 1,
+            "extras": 1,
+            "exact": 111,
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          },
+          "Slack": {
+            "total": 120,
+            "scorable": 107,
+            "positive": 10,
+            "unpos": 10,
+            "caught": 8,
+            "all_caught": 8,
+            "quiet": 97,
+            "falsewake": 1,
+            "extras": 1,
+            "exact": 104,
+            "slot0_recall": "4/6",
+            "slot1_recall": "4/4"
+          }
+        },
+        "roi": {
+          "n": 240,
+          "wall_s": 59.8,
+          "p50_ms": 2659.9,
+          "p95_ms": 3050.9,
+          "input_tokens": 270124,
+          "output_tokens": 480,
+          "est_usd": 0.0408,
+          "usd_per_1k": 0.1698
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.5,
+            1.0
+          ],
+          "falsewake": [
+            0.0,
+            0.0239
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.990588665008545,
+          "caught": 8,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 240,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 240,
+              "scorable": 219,
+              "positive": 10,
+              "unpos": 10,
+              "caught": 8,
+              "all_caught": 8,
+              "quiet": 209,
+              "falsewake": 2,
+              "extras": 2,
+              "exact": 215,
+              "slot0_recall": "4/6",
+              "slot1_recall": "4/4"
+            }
+          }
+        }
+      },
+      "qwen4b_order_aug_s31": {
+        "threshold": 0.9999966621398927,
+        "metrics": {
+          "total": 240,
+          "scorable": 219,
+          "positive": 10,
+          "unpos": 10,
+          "caught": 0,
+          "all_caught": 0,
+          "quiet": 209,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 209,
+          "slot0_recall": "0/6",
+          "slot1_recall": "0/4"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 112,
+            "positive": 0,
+            "unpos": 0,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 112,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 112,
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          },
+          "Slack": {
+            "total": 120,
+            "scorable": 107,
+            "positive": 10,
+            "unpos": 10,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 97,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 97,
+            "slot0_recall": "0/6",
+            "slot1_recall": "0/4"
+          }
+        },
+        "roi": {
+          "n": 240,
+          "wall_s": 68.0,
+          "p50_ms": 2810.6,
+          "p95_ms": 3086.3,
+          "input_tokens": 222860,
+          "output_tokens": 480,
+          "est_usd": 0.0336,
+          "usd_per_1k": 0.1402
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9986749291419984,
+          "caught": 5,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 240,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.979464,
+            "permuted_metrics": {
+              "total": 240,
+              "scorable": 219,
+              "positive": 10,
+              "unpos": 10,
+              "caught": 0,
+              "all_caught": 0,
+              "quiet": 209,
+              "falsewake": 0,
+              "extras": 0,
+              "exact": 209,
+              "slot0_recall": "0/6",
+              "slot1_recall": "0/4"
+            }
+          }
+        }
+      },
+      "qwen4b_sym_s31": {
+        "threshold": 0.4378235340118409,
+        "metrics": {
+          "total": 240,
+          "scorable": 219,
+          "positive": 10,
+          "unpos": 10,
+          "caught": 5,
+          "all_caught": 5,
+          "quiet": 209,
+          "falsewake": 3,
+          "extras": 3,
+          "exact": 211,
+          "slot0_recall": "1/6",
+          "slot1_recall": "4/4"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 112,
+            "positive": 0,
+            "unpos": 0,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 112,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 112,
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          },
+          "Slack": {
+            "total": 120,
+            "scorable": 107,
+            "positive": 10,
+            "unpos": 10,
+            "caught": 5,
+            "all_caught": 5,
+            "quiet": 97,
+            "falsewake": 3,
+            "extras": 3,
+            "exact": 99,
+            "slot0_recall": "1/6",
+            "slot1_recall": "4/4"
+          }
+        },
+        "roi": {
+          "n": 240,
+          "wall_s": 63.4,
+          "p50_ms": 2830.2,
+          "p95_ms": 3180.7,
+          "input_tokens": 229580,
+          "output_tokens": 480,
+          "est_usd": 0.0347,
+          "usd_per_1k": 0.1444
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.2,
+            0.8
+          ],
+          "falsewake": [
+            0.0,
+            0.0335
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9324532747268678,
+          "caught": 1,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 240,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 240,
+              "scorable": 219,
+              "positive": 10,
+              "unpos": 10,
+              "caught": 5,
+              "all_caught": 5,
+              "quiet": 209,
+              "falsewake": 3,
+              "extras": 3,
+              "exact": 211,
+              "slot0_recall": "1/6",
+              "slot1_recall": "4/4"
+            }
+          }
+        }
+      },
+      "qwen4b_sym_s42": {
+        "threshold": 0.46879065036773687,
+        "metrics": {
+          "total": 240,
+          "scorable": 219,
+          "positive": 10,
+          "unpos": 10,
+          "caught": 6,
+          "all_caught": 6,
+          "quiet": 209,
+          "falsewake": 6,
+          "extras": 6,
+          "exact": 209,
+          "slot0_recall": "3/6",
+          "slot1_recall": "3/4"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 112,
+            "positive": 0,
+            "unpos": 0,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 112,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 112,
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          },
+          "Slack": {
+            "total": 120,
+            "scorable": 107,
+            "positive": 10,
+            "unpos": 10,
+            "caught": 6,
+            "all_caught": 6,
+            "quiet": 97,
+            "falsewake": 6,
+            "extras": 6,
+            "exact": 97,
+            "slot0_recall": "3/6",
+            "slot1_recall": "3/4"
+          }
+        },
+        "roi": {
+          "n": 240,
+          "wall_s": 62.4,
+          "p50_ms": 2732.0,
+          "p95_ms": 2940.8,
+          "input_tokens": 229580,
+          "output_tokens": 480,
+          "est_usd": 0.0347,
+          "usd_per_1k": 0.1444
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.3,
+            0.8
+          ],
+          "falsewake": [
+            0.0096,
+            0.0526
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9740425944328309,
+          "caught": 4,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 240,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 240,
+              "scorable": 219,
+              "positive": 10,
+              "unpos": 10,
+              "caught": 6,
+              "all_caught": 6,
+              "quiet": 209,
+              "falsewake": 6,
+              "extras": 6,
+              "exact": 209,
+              "slot0_recall": "3/6",
+              "slot1_recall": "3/4"
+            }
+          }
+        }
+      }
+    }
+  },
+  "wake_archive_k3_email": {
+    "suite": "wake_archive_k3_email",
+    "test_split": "confirmation",
+    "k_candidates": 3,
+    "dev_false_budget": 0,
+    "models": {
+      "prev_agent_qmark": {
+        "metrics": {
+          "total": 120,
+          "scorable": 108,
+          "positive": 32,
+          "unpos": 32,
+          "caught": 0,
+          "all_caught": 0,
+          "quiet": 76,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 76,
+          "slot0_recall": "0/8",
+          "slot1_recall": "0/11",
+          "slot2_recall": "0/14"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 108,
+            "positive": 32,
+            "unpos": 32,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 76,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 76,
+            "slot0_recall": "0/8",
+            "slot1_recall": "0/11",
+            "slot2_recall": "0/14"
+          },
+          "Slack": {
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          }
+        }
+      },
+      "base_flat": {
+        "threshold": 0.9893544912338258,
+        "metrics": {
+          "total": 120,
+          "scorable": 108,
+          "positive": 32,
+          "unpos": 32,
+          "caught": 4,
+          "all_caught": 4,
+          "quiet": 76,
+          "falsewake": 11,
+          "extras": 15,
+          "exact": 69,
+          "slot0_recall": "3/8",
+          "slot1_recall": "1/11",
+          "slot2_recall": "0/14"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 108,
+            "positive": 32,
+            "unpos": 32,
+            "caught": 4,
+            "all_caught": 4,
+            "quiet": 76,
+            "falsewake": 11,
+            "extras": 15,
+            "exact": 69,
+            "slot0_recall": "3/8",
+            "slot1_recall": "1/11",
+            "slot2_recall": "0/14"
+          },
+          "Slack": {
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          }
+        },
+        "roi": {
+          "n": 120,
+          "wall_s": 42.4,
+          "p50_ms": 2762.4,
+          "p95_ms": 3229.7,
+          "input_tokens": 220794,
+          "output_tokens": 360,
+          "est_usd": 0.0333,
+          "usd_per_1k": 0.2775
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0312,
+            0.25
+          ],
+          "falsewake": [
+            0.0658,
+            0.2237
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9989846348762513,
+          "caught": 0,
+          "falsewake": 0
+        }
+      },
+      "base_sym": {
+        "threshold": 0.9986876845359803,
+        "metrics": {
+          "total": 120,
+          "scorable": 108,
+          "positive": 32,
+          "unpos": 32,
+          "caught": 1,
+          "all_caught": 1,
+          "quiet": 76,
+          "falsewake": 3,
+          "extras": 3,
+          "exact": 74,
+          "slot0_recall": "1/8",
+          "slot1_recall": "0/11",
+          "slot2_recall": "0/14"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 108,
+            "positive": 32,
+            "unpos": 32,
+            "caught": 1,
+            "all_caught": 1,
+            "quiet": 76,
+            "falsewake": 3,
+            "extras": 3,
+            "exact": 74,
+            "slot0_recall": "1/8",
+            "slot1_recall": "0/11",
+            "slot2_recall": "0/14"
+          },
+          "Slack": {
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          }
+        },
+        "roi": {
+          "n": 120,
+          "wall_s": 38.4,
+          "p50_ms": 2651.4,
+          "p95_ms": 2978.0,
+          "input_tokens": 227754,
+          "output_tokens": 360,
+          "est_usd": 0.0343,
+          "usd_per_1k": 0.2862
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0,
+            0.0938
+          ],
+          "falsewake": [
+            0.0,
+            0.0921
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9995442032814027,
+          "caught": 0,
+          "falsewake": 0
+        }
+      },
+      "qwen4b_base_flat": {
+        "threshold": 0.6076632142066957,
+        "metrics": {
+          "total": 120,
+          "scorable": 108,
+          "positive": 32,
+          "unpos": 32,
+          "caught": 0,
+          "all_caught": 0,
+          "quiet": 76,
+          "falsewake": 0,
+          "extras": 1,
+          "exact": 76,
+          "slot0_recall": "0/8",
+          "slot1_recall": "0/11",
+          "slot2_recall": "0/14"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 108,
+            "positive": 32,
+            "unpos": 32,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 76,
+            "falsewake": 0,
+            "extras": 1,
+            "exact": 76,
+            "slot0_recall": "0/8",
+            "slot1_recall": "0/11",
+            "slot2_recall": "0/14"
+          },
+          "Slack": {
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          }
+        },
+        "roi": {
+          "n": 120,
+          "wall_s": 41.5,
+          "p50_ms": 2824.1,
+          "p95_ms": 3225.4,
+          "input_tokens": 185424,
+          "output_tokens": 360,
+          "est_usd": 0.028,
+          "usd_per_1k": 0.2331
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.6076632142066957,
+          "caught": 0,
+          "falsewake": 0
+        }
+      },
+      "qwen4b_base_sym": {
+        "threshold": 0.4225046336650849,
+        "metrics": {
+          "total": 120,
+          "scorable": 108,
+          "positive": 32,
+          "unpos": 32,
+          "caught": 0,
+          "all_caught": 0,
+          "quiet": 76,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 76,
+          "slot0_recall": "0/8",
+          "slot1_recall": "0/11",
+          "slot2_recall": "0/14"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 108,
+            "positive": 32,
+            "unpos": 32,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 76,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 76,
+            "slot0_recall": "0/8",
+            "slot1_recall": "0/11",
+            "slot2_recall": "0/14"
+          },
+          "Slack": {
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          }
+        },
+        "roi": {
+          "n": 120,
+          "wall_s": 39.5,
+          "p50_ms": 2704.8,
+          "p95_ms": 2944.9,
+          "input_tokens": 192402,
+          "output_tokens": 360,
+          "est_usd": 0.029,
+          "usd_per_1k": 0.2419
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.40733343362808233,
+          "caught": 1,
+          "falsewake": 0
+        }
+      },
+      "inkling_small_sym": {
+        "threshold": 0.8453271985054017,
+        "metrics": {
+          "total": 120,
+          "scorable": 108,
+          "positive": 32,
+          "unpos": 32,
+          "caught": 20,
+          "all_caught": 20,
+          "quiet": 76,
+          "falsewake": 2,
+          "extras": 2,
+          "exact": 94,
+          "slot0_recall": "7/8",
+          "slot1_recall": "5/11",
+          "slot2_recall": "9/14"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 108,
+            "positive": 32,
+            "unpos": 32,
+            "caught": 20,
+            "all_caught": 20,
+            "quiet": 76,
+            "falsewake": 2,
+            "extras": 2,
+            "exact": 94,
+            "slot0_recall": "7/8",
+            "slot1_recall": "5/11",
+            "slot2_recall": "9/14"
+          },
+          "Slack": {
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          }
+        },
+        "roi": {
+          "n": 120,
+          "wall_s": 36.6,
+          "p50_ms": 1972.6,
+          "p95_ms": 3916.4,
+          "input_tokens": 227754,
+          "output_tokens": 360,
+          "est_usd": 0.0687,
+          "usd_per_1k": 0.5724
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.4688,
+            0.7812
+          ],
+          "falsewake": [
+            0.0,
+            0.0658
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9053490757942201,
+          "caught": 12,
+          "falsewake": 0
+        }
+      },
+      "qwen397b_sym": {
+        "threshold": 0.5312094092369081,
+        "metrics": {
+          "total": 120,
+          "scorable": 108,
+          "positive": 32,
+          "unpos": 32,
+          "caught": 26,
+          "all_caught": 26,
+          "quiet": 76,
+          "falsewake": 3,
+          "extras": 5,
+          "exact": 98,
+          "slot0_recall": "8/8",
+          "slot1_recall": "7/11",
+          "slot2_recall": "12/14"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 108,
+            "positive": 32,
+            "unpos": 32,
+            "caught": 26,
+            "all_caught": 26,
+            "quiet": 76,
+            "falsewake": 3,
+            "extras": 5,
+            "exact": 98,
+            "slot0_recall": "8/8",
+            "slot1_recall": "7/11",
+            "slot2_recall": "12/14"
+          },
+          "Slack": {
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          }
+        },
+        "roi": {
+          "n": 120,
+          "wall_s": 42.3,
+          "p50_ms": 2863.6,
+          "p95_ms": 3349.4,
+          "input_tokens": 192402,
+          "output_tokens": 360,
+          "est_usd": 0.0967,
+          "usd_per_1k": 0.8062
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.6875,
+            0.9375
+          ],
+          "falsewake": [
+            0.0,
+            0.0921
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.6926419734954835,
+          "caught": 10,
+          "falsewake": 0
+        }
+      },
+      "wake_binary_v1": {
+        "threshold": 0.9657269120216371,
+        "metrics": {
+          "total": 120,
+          "scorable": 108,
+          "positive": 32,
+          "unpos": 32,
+          "caught": 6,
+          "all_caught": 6,
+          "quiet": 76,
+          "falsewake": 1,
+          "extras": 3,
+          "exact": 79,
+          "slot0_recall": "5/8",
+          "slot1_recall": "1/11",
+          "slot2_recall": "0/14"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 108,
+            "positive": 32,
+            "unpos": 32,
+            "caught": 6,
+            "all_caught": 6,
+            "quiet": 76,
+            "falsewake": 1,
+            "extras": 3,
+            "exact": 79,
+            "slot0_recall": "5/8",
+            "slot1_recall": "1/11",
+            "slot2_recall": "0/14"
+          },
+          "Slack": {
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          }
+        },
+        "roi": {
+          "n": 120,
+          "wall_s": 38.6,
+          "p50_ms": 2674.6,
+          "p95_ms": 3014.9,
+          "input_tokens": 220794,
+          "output_tokens": 360,
+          "est_usd": 0.0333,
+          "usd_per_1k": 0.2775
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0625,
+            0.3125
+          ],
+          "falsewake": [
+            0.0,
+            0.0395
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9940949678421022,
+          "caught": 1,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 120,
+            "decision_flips": 15,
+            "flip_rate": 0.125,
+            "max_prob_delta": 0.993613,
+            "permuted_metrics": {
+              "total": 120,
+              "scorable": 108,
+              "positive": 32,
+              "unpos": 32,
+              "caught": 5,
+              "all_caught": 5,
+              "quiet": 76,
+              "falsewake": 2,
+              "extras": 3,
+              "exact": 79,
+              "slot0_recall": "1/8",
+              "slot1_recall": "0/11",
+              "slot2_recall": "4/14"
+            }
+          },
+          "rot1": {
+            "total_turns": 120,
+            "decision_flips": 14,
+            "flip_rate": 0.1167,
+            "max_prob_delta": 0.993151,
+            "permuted_metrics": {
+              "total": 120,
+              "scorable": 108,
+              "positive": 32,
+              "unpos": 32,
+              "caught": 6,
+              "all_caught": 6,
+              "quiet": 76,
+              "falsewake": 2,
+              "extras": 2,
+              "exact": 80,
+              "slot0_recall": "1/8",
+              "slot1_recall": "5/11",
+              "slot2_recall": "0/14"
+            }
+          }
+        }
+      },
+      "wake_order_aug_v2": {
+        "threshold": 0.10861535370349885,
+        "metrics": {
+          "total": 120,
+          "scorable": 108,
+          "positive": 32,
+          "unpos": 32,
+          "caught": 6,
+          "all_caught": 6,
+          "quiet": 76,
+          "falsewake": 2,
+          "extras": 2,
+          "exact": 80,
+          "slot0_recall": "1/8",
+          "slot1_recall": "6/11",
+          "slot2_recall": "0/14"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 108,
+            "positive": 32,
+            "unpos": 32,
+            "caught": 6,
+            "all_caught": 6,
+            "quiet": 76,
+            "falsewake": 2,
+            "extras": 2,
+            "exact": 80,
+            "slot0_recall": "1/8",
+            "slot1_recall": "6/11",
+            "slot2_recall": "0/14"
+          },
+          "Slack": {
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          }
+        },
+        "roi": {
+          "n": 120,
+          "wall_s": 37.0,
+          "p50_ms": 2673.1,
+          "p95_ms": 2953.9,
+          "input_tokens": 220794,
+          "output_tokens": 360,
+          "est_usd": 0.0333,
+          "usd_per_1k": 0.2775
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0625,
+            0.3438
+          ],
+          "falsewake": [
+            0.0,
+            0.0658
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.5653062462806703,
+          "caught": 2,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 120,
+            "decision_flips": 7,
+            "flip_rate": 0.0583,
+            "max_prob_delta": 0.719988,
+            "permuted_metrics": {
+              "total": 120,
+              "scorable": 108,
+              "positive": 32,
+              "unpos": 32,
+              "caught": 5,
+              "all_caught": 5,
+              "quiet": 76,
+              "falsewake": 1,
+              "extras": 1,
+              "exact": 80,
+              "slot0_recall": "0/8",
+              "slot1_recall": "4/11",
+              "slot2_recall": "1/14"
+            }
+          },
+          "rot1": {
+            "total_turns": 120,
+            "decision_flips": 12,
+            "flip_rate": 0.1,
+            "max_prob_delta": 0.925866,
+            "permuted_metrics": {
+              "total": 120,
+              "scorable": 108,
+              "positive": 32,
+              "unpos": 32,
+              "caught": 10,
+              "all_caught": 10,
+              "quiet": 76,
+              "falsewake": 1,
+              "extras": 1,
+              "exact": 85,
+              "slot0_recall": "2/8",
+              "slot1_recall": "5/11",
+              "slot2_recall": "4/14"
+            }
+          }
+        }
+      },
+      "wake_sym_v2": {
+        "threshold": 0.9997618794441224,
+        "metrics": {
+          "total": 120,
+          "scorable": 108,
+          "positive": 32,
+          "unpos": 32,
+          "caught": 13,
+          "all_caught": 13,
+          "quiet": 76,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 89,
+          "slot0_recall": "4/8",
+          "slot1_recall": "4/11",
+          "slot2_recall": "5/14"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 108,
+            "positive": 32,
+            "unpos": 32,
+            "caught": 13,
+            "all_caught": 13,
+            "quiet": 76,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 89,
+            "slot0_recall": "4/8",
+            "slot1_recall": "4/11",
+            "slot2_recall": "5/14"
+          },
+          "Slack": {
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          }
+        },
+        "roi": {
+          "n": 120,
+          "wall_s": 38.6,
+          "p50_ms": 2732.8,
+          "p95_ms": 3098.7,
+          "input_tokens": 227754,
+          "output_tokens": 360,
+          "est_usd": 0.0343,
+          "usd_per_1k": 0.2862
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.25,
+            0.5625
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9991824030876161,
+          "caught": 17,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 120,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 120,
+              "scorable": 108,
+              "positive": 32,
+              "unpos": 32,
+              "caught": 13,
+              "all_caught": 13,
+              "quiet": 76,
+              "falsewake": 0,
+              "extras": 0,
+              "exact": 89,
+              "slot0_recall": "4/8",
+              "slot1_recall": "4/11",
+              "slot2_recall": "5/14"
+            }
+          },
+          "rot1": {
+            "total_turns": 120,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 120,
+              "scorable": 108,
+              "positive": 32,
+              "unpos": 32,
+              "caught": 13,
+              "all_caught": 13,
+              "quiet": 76,
+              "falsewake": 0,
+              "extras": 0,
+              "exact": 89,
+              "slot0_recall": "4/8",
+              "slot1_recall": "4/11",
+              "slot2_recall": "5/14"
+            }
+          }
+        }
+      },
+      "mini_sym_s42": {
+        "threshold": 0.9999343156814576,
+        "metrics": {
+          "total": 120,
+          "scorable": 108,
+          "positive": 32,
+          "unpos": 32,
+          "caught": 16,
+          "all_caught": 16,
+          "quiet": 76,
+          "falsewake": 0,
+          "extras": 2,
+          "exact": 91,
+          "slot0_recall": "6/8",
+          "slot1_recall": "5/11",
+          "slot2_recall": "5/14"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 108,
+            "positive": 32,
+            "unpos": 32,
+            "caught": 16,
+            "all_caught": 16,
+            "quiet": 76,
+            "falsewake": 0,
+            "extras": 2,
+            "exact": 91,
+            "slot0_recall": "6/8",
+            "slot1_recall": "5/11",
+            "slot2_recall": "5/14"
+          },
+          "Slack": {
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          }
+        },
+        "roi": {
+          "n": 120,
+          "wall_s": 29.3,
+          "p50_ms": 2254.2,
+          "p95_ms": 4100.1,
+          "input_tokens": 227754,
+          "output_tokens": 360,
+          "est_usd": 0.0343,
+          "usd_per_1k": 0.2862
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.3438,
+            0.6562
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9997135996818544,
+          "caught": 20,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 120,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 120,
+              "scorable": 108,
+              "positive": 32,
+              "unpos": 32,
+              "caught": 16,
+              "all_caught": 16,
+              "quiet": 76,
+              "falsewake": 0,
+              "extras": 2,
+              "exact": 91,
+              "slot0_recall": "6/8",
+              "slot1_recall": "5/11",
+              "slot2_recall": "5/14"
+            }
+          },
+          "rot1": {
+            "total_turns": 120,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 120,
+              "scorable": 108,
+              "positive": 32,
+              "unpos": 32,
+              "caught": 16,
+              "all_caught": 16,
+              "quiet": 76,
+              "falsewake": 0,
+              "extras": 2,
+              "exact": 91,
+              "slot0_recall": "6/8",
+              "slot1_recall": "5/11",
+              "slot2_recall": "5/14"
+            }
+          }
+        }
+      },
+      "qwen4b_order_aug_s31": {
+        "threshold": 0.5312094092369081,
+        "metrics": {
+          "total": 120,
+          "scorable": 108,
+          "positive": 32,
+          "unpos": 32,
+          "caught": 12,
+          "all_caught": 12,
+          "quiet": 76,
+          "falsewake": 6,
+          "extras": 6,
+          "exact": 82,
+          "slot0_recall": "3/8",
+          "slot1_recall": "5/11",
+          "slot2_recall": "5/14"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 108,
+            "positive": 32,
+            "unpos": 32,
+            "caught": 12,
+            "all_caught": 12,
+            "quiet": 76,
+            "falsewake": 6,
+            "extras": 6,
+            "exact": 82,
+            "slot0_recall": "3/8",
+            "slot1_recall": "5/11",
+            "slot2_recall": "5/14"
+          },
+          "Slack": {
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          }
+        },
+        "roi": {
+          "n": 120,
+          "wall_s": 32.1,
+          "p50_ms": 2846.5,
+          "p95_ms": 2969.5,
+          "input_tokens": 185424,
+          "output_tokens": 360,
+          "est_usd": 0.028,
+          "usd_per_1k": 0.2331
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.2188,
+            0.5625
+          ],
+          "falsewake": [
+            0.0263,
+            0.1447
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9996646642684938,
+          "caught": 2,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 120,
+            "decision_flips": 10,
+            "flip_rate": 0.0833,
+            "max_prob_delta": 0.957837,
+            "permuted_metrics": {
+              "total": 120,
+              "scorable": 108,
+              "positive": 32,
+              "unpos": 32,
+              "caught": 10,
+              "all_caught": 10,
+              "quiet": 76,
+              "falsewake": 6,
+              "extras": 6,
+              "exact": 80,
+              "slot0_recall": "2/8",
+              "slot1_recall": "6/11",
+              "slot2_recall": "3/14"
+            }
+          },
+          "rot1": {
+            "total_turns": 120,
+            "decision_flips": 10,
+            "flip_rate": 0.0833,
+            "max_prob_delta": 0.795698,
+            "permuted_metrics": {
+              "total": 120,
+              "scorable": 108,
+              "positive": 32,
+              "unpos": 32,
+              "caught": 12,
+              "all_caught": 12,
+              "quiet": 76,
+              "falsewake": 5,
+              "extras": 5,
+              "exact": 83,
+              "slot0_recall": "3/8",
+              "slot1_recall": "2/11",
+              "slot2_recall": "7/14"
+            }
+          }
+        }
+      },
+      "qwen4b_sym_s31": {
+        "threshold": 0.09534946084022523,
+        "metrics": {
+          "total": 120,
+          "scorable": 108,
+          "positive": 32,
+          "unpos": 32,
+          "caught": 16,
+          "all_caught": 16,
+          "quiet": 76,
+          "falsewake": 4,
+          "extras": 14,
+          "exact": 84,
+          "slot0_recall": "4/8",
+          "slot1_recall": "8/11",
+          "slot2_recall": "5/14"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 108,
+            "positive": 32,
+            "unpos": 32,
+            "caught": 16,
+            "all_caught": 16,
+            "quiet": 76,
+            "falsewake": 4,
+            "extras": 14,
+            "exact": 84,
+            "slot0_recall": "4/8",
+            "slot1_recall": "8/11",
+            "slot2_recall": "5/14"
+          },
+          "Slack": {
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          }
+        },
+        "roi": {
+          "n": 120,
+          "wall_s": 31.1,
+          "p50_ms": 2687.0,
+          "p95_ms": 3047.1,
+          "input_tokens": 192402,
+          "output_tokens": 360,
+          "est_usd": 0.029,
+          "usd_per_1k": 0.2419
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.3125,
+            0.6875
+          ],
+          "falsewake": [
+            0.0132,
+            0.1053
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.8519527316093446,
+          "caught": 1,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 120,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 120,
+              "scorable": 108,
+              "positive": 32,
+              "unpos": 32,
+              "caught": 16,
+              "all_caught": 16,
+              "quiet": 76,
+              "falsewake": 4,
+              "extras": 14,
+              "exact": 84,
+              "slot0_recall": "4/8",
+              "slot1_recall": "8/11",
+              "slot2_recall": "5/14"
+            }
+          },
+          "rot1": {
+            "total_turns": 120,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 120,
+              "scorable": 108,
+              "positive": 32,
+              "unpos": 32,
+              "caught": 16,
+              "all_caught": 16,
+              "quiet": 76,
+              "falsewake": 4,
+              "extras": 14,
+              "exact": 84,
+              "slot0_recall": "4/8",
+              "slot1_recall": "8/11",
+              "slot2_recall": "5/14"
+            }
+          }
+        }
+      },
+      "qwen4b_sym_s42": {
+        "threshold": 0.40733343362808233,
+        "metrics": {
+          "total": 120,
+          "scorable": 108,
+          "positive": 32,
+          "unpos": 32,
+          "caught": 16,
+          "all_caught": 16,
+          "quiet": 76,
+          "falsewake": 4,
+          "extras": 5,
+          "exact": 88,
+          "slot0_recall": "5/8",
+          "slot1_recall": "5/11",
+          "slot2_recall": "6/14"
+        },
+        "channels": {
+          "email": {
+            "total": 120,
+            "scorable": 108,
+            "positive": 32,
+            "unpos": 32,
+            "caught": 16,
+            "all_caught": 16,
+            "quiet": 76,
+            "falsewake": 4,
+            "extras": 5,
+            "exact": 88,
+            "slot0_recall": "5/8",
+            "slot1_recall": "5/11",
+            "slot2_recall": "6/14"
+          },
+          "Slack": {
+            "slot0_recall": "0/0",
+            "slot1_recall": "0/0"
+          }
+        },
+        "roi": {
+          "n": 120,
+          "wall_s": 29.8,
+          "p50_ms": 2684.3,
+          "p95_ms": 2972.7,
+          "input_tokens": 192402,
+          "output_tokens": 360,
+          "est_usd": 0.029,
+          "usd_per_1k": 0.2419
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.3438,
+            0.6562
+          ],
+          "falsewake": [
+            0.0132,
+            0.1053
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9399133324623109,
+          "caught": 3,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 120,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 120,
+              "scorable": 108,
+              "positive": 32,
+              "unpos": 32,
+              "caught": 16,
+              "all_caught": 16,
+              "quiet": 76,
+              "falsewake": 4,
+              "extras": 5,
+              "exact": 88,
+              "slot0_recall": "5/8",
+              "slot1_recall": "5/11",
+              "slot2_recall": "6/14"
+            }
+          },
+          "rot1": {
+            "total_turns": 120,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 120,
+              "scorable": 108,
+              "positive": 32,
+              "unpos": 32,
+              "caught": 16,
+              "all_caught": 16,
+              "quiet": 76,
+              "falsewake": 4,
+              "extras": 5,
+              "exact": 88,
+              "slot0_recall": "5/8",
+              "slot1_recall": "5/11",
+              "slot2_recall": "6/14"
+            }
+          }
+        }
+      }
+    }
+  },
+  "silent_new_task": {
+    "suite": "silent_new_task",
+    "test_split": "confirmation",
+    "k_candidates": 2,
+    "dev_false_budget": 0,
+    "models": {
+      "prev_agent_qmark": {
+        "metrics": {
+          "total": 96,
+          "scorable": 96,
+          "positive": 48,
+          "unpos": 48,
+          "caught": 0,
+          "all_caught": 0,
+          "quiet": 48,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 48,
+          "slot0_recall": "0/24",
+          "slot1_recall": "0/24",
+          "perfect_families": 0,
+          "complete_families": 24
+        },
+        "channels": {
+          "email": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 24,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 24,
+            "slot0_recall": "0/12",
+            "slot1_recall": "0/12",
+            "perfect_families": 0,
+            "complete_families": 12
+          },
+          "Slack": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 24,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 24,
+            "slot0_recall": "0/12",
+            "slot1_recall": "0/12",
+            "perfect_families": 0,
+            "complete_families": 12
+          }
+        }
+      },
+      "jev": {
+        "metrics": {
+          "total": 96,
+          "scorable": 96,
+          "positive": 48,
+          "unpos": 48,
+          "caught": 0,
+          "all_caught": 0,
+          "quiet": 48,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 48,
+          "slot0_recall": "0/24",
+          "slot1_recall": "0/24",
+          "perfect_families": 0,
+          "complete_families": 24
+        },
+        "channels": {
+          "email": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 24,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 24,
+            "slot0_recall": "0/12",
+            "slot1_recall": "0/12",
+            "perfect_families": 0,
+            "complete_families": 12
+          },
+          "Slack": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 24,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 24,
+            "slot0_recall": "0/12",
+            "slot1_recall": "0/12",
+            "perfect_families": 0,
+            "complete_families": 12
+          }
+        },
+        "roi": {
+          "n": 96,
+          "wall_s": 0.0,
+          "p50_ms": 208.0,
+          "p95_ms": 306,
+          "input_tokens": 107443,
+          "output_tokens": 13152,
+          "est_usd": 0.0045,
+          "usd_per_1k": 0.047
+        }
+      },
+      "base_flat": {
+        "threshold": 0.8127855062484742,
+        "metrics": {
+          "total": 96,
+          "scorable": 96,
+          "positive": 48,
+          "unpos": 48,
+          "caught": 18,
+          "all_caught": 18,
+          "quiet": 48,
+          "falsewake": 15,
+          "extras": 21,
+          "exact": 49,
+          "slot0_recall": "16/24",
+          "slot1_recall": "2/24",
+          "perfect_families": 0,
+          "complete_families": 24
+        },
+        "channels": {
+          "email": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 9,
+            "all_caught": 9,
+            "quiet": 24,
+            "falsewake": 12,
+            "extras": 15,
+            "exact": 20,
+            "slot0_recall": "8/12",
+            "slot1_recall": "1/12",
+            "perfect_families": 0,
+            "complete_families": 12
+          },
+          "Slack": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 9,
+            "all_caught": 9,
+            "quiet": 24,
+            "falsewake": 3,
+            "extras": 6,
+            "exact": 29,
+            "slot0_recall": "8/12",
+            "slot1_recall": "1/12",
+            "perfect_families": 0,
+            "complete_families": 12
+          }
+        },
+        "roi": {
+          "n": 96,
+          "wall_s": 71.6,
+          "p50_ms": 2067.6,
+          "p95_ms": 2877.3,
+          "input_tokens": 62070,
+          "output_tokens": 192,
+          "est_usd": 0.0094,
+          "usd_per_1k": 0.098
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.25,
+            0.5
+          ],
+          "falsewake": [
+            0.2292,
+            0.3958
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.98161119222641,
+          "caught": 4,
+          "falsewake": 0
+        }
+      },
+      "base_sym": {
+        "threshold": 0.985778570175171,
+        "metrics": {
+          "total": 96,
+          "scorable": 96,
+          "positive": 48,
+          "unpos": 48,
+          "caught": 8,
+          "all_caught": 8,
+          "quiet": 48,
+          "falsewake": 1,
+          "extras": 3,
+          "exact": 54,
+          "slot0_recall": "5/24",
+          "slot1_recall": "3/24",
+          "perfect_families": 1,
+          "complete_families": 24
+        },
+        "channels": {
+          "email": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 8,
+            "all_caught": 8,
+            "quiet": 24,
+            "falsewake": 1,
+            "extras": 3,
+            "exact": 30,
+            "slot0_recall": "5/12",
+            "slot1_recall": "3/12",
+            "perfect_families": 1,
+            "complete_families": 12
+          },
+          "Slack": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 24,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 24,
+            "slot0_recall": "0/12",
+            "slot1_recall": "0/12",
+            "perfect_families": 0,
+            "complete_families": 12
+          }
+        },
+        "roi": {
+          "n": 96,
+          "wall_s": 26.7,
+          "p50_ms": 2154.2,
+          "p95_ms": 2935.7,
+          "input_tokens": 63980,
+          "output_tokens": 192,
+          "est_usd": 0.0097,
+          "usd_per_1k": 0.101
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.1042,
+            0.2292
+          ],
+          "falsewake": [
+            0.0,
+            0.0417
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9987568855285646,
+          "caught": 0,
+          "falsewake": 0
+        }
+      },
+      "qwen4b_base_flat": {
+        "threshold": 0.5621765255928041,
+        "metrics": {
+          "total": 96,
+          "scorable": 96,
+          "positive": 48,
+          "unpos": 48,
+          "caught": 1,
+          "all_caught": 1,
+          "quiet": 48,
+          "falsewake": 0,
+          "extras": 1,
+          "exact": 49,
+          "slot0_recall": "0/24",
+          "slot1_recall": "1/24",
+          "perfect_families": 0,
+          "complete_families": 24
+        },
+        "channels": {
+          "email": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 1,
+            "all_caught": 1,
+            "quiet": 24,
+            "falsewake": 0,
+            "extras": 1,
+            "exact": 25,
+            "slot0_recall": "0/12",
+            "slot1_recall": "1/12",
+            "perfect_families": 0,
+            "complete_families": 12
+          },
+          "Slack": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 24,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 24,
+            "slot0_recall": "0/12",
+            "slot1_recall": "0/12",
+            "perfect_families": 0,
+            "complete_families": 12
+          }
+        },
+        "roi": {
+          "n": 96,
+          "wall_s": 32.2,
+          "p50_ms": 2836.8,
+          "p95_ms": 2928.2,
+          "input_tokens": 48374,
+          "output_tokens": 192,
+          "est_usd": 0.0073,
+          "usd_per_1k": 0.0765
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0,
+            0.0417
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.5621765255928041,
+          "caught": 1,
+          "falsewake": 0
+        }
+      },
+      "qwen4b_base_sym": {
+        "threshold": 0.34864518046379095,
+        "metrics": {
+          "total": 96,
+          "scorable": 96,
+          "positive": 48,
+          "unpos": 48,
+          "caught": 5,
+          "all_caught": 5,
+          "quiet": 48,
+          "falsewake": 2,
+          "extras": 2,
+          "exact": 51,
+          "slot0_recall": "5/24",
+          "slot1_recall": "0/24",
+          "perfect_families": 0,
+          "complete_families": 24
+        },
+        "channels": {
+          "email": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 2,
+            "all_caught": 2,
+            "quiet": 24,
+            "falsewake": 1,
+            "extras": 1,
+            "exact": 25,
+            "slot0_recall": "2/12",
+            "slot1_recall": "0/12",
+            "perfect_families": 0,
+            "complete_families": 12
+          },
+          "Slack": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 3,
+            "all_caught": 3,
+            "quiet": 24,
+            "falsewake": 1,
+            "extras": 1,
+            "exact": 26,
+            "slot0_recall": "3/12",
+            "slot1_recall": "0/12",
+            "perfect_families": 0,
+            "complete_families": 12
+          }
+        },
+        "roi": {
+          "n": 96,
+          "wall_s": 32.1,
+          "p50_ms": 2739.6,
+          "p95_ms": 2901.6,
+          "input_tokens": 51238,
+          "output_tokens": 192,
+          "est_usd": 0.0078,
+          "usd_per_1k": 0.081
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0417,
+            0.1667
+          ],
+          "falsewake": [
+            0.0,
+            0.0833
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.37754067778587347,
+          "caught": 3,
+          "falsewake": 0
+        }
+      },
+      "inkling_small_sym": {
+        "threshold": 0.4195410907268525,
+        "metrics": {
+          "total": 96,
+          "scorable": 96,
+          "positive": 48,
+          "unpos": 48,
+          "caught": 39,
+          "all_caught": 39,
+          "quiet": 48,
+          "falsewake": 5,
+          "extras": 7,
+          "exact": 80,
+          "slot0_recall": "20/24",
+          "slot1_recall": "19/24",
+          "perfect_families": 12,
+          "complete_families": 24
+        },
+        "channels": {
+          "email": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 19,
+            "all_caught": 19,
+            "quiet": 24,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 43,
+            "slot0_recall": "10/12",
+            "slot1_recall": "9/12",
+            "perfect_families": 8,
+            "complete_families": 12
+          },
+          "Slack": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 20,
+            "all_caught": 20,
+            "quiet": 24,
+            "falsewake": 5,
+            "extras": 7,
+            "exact": 37,
+            "slot0_recall": "10/12",
+            "slot1_recall": "10/12",
+            "perfect_families": 4,
+            "complete_families": 12
+          }
+        },
+        "roi": {
+          "n": 96,
+          "wall_s": 31.7,
+          "p50_ms": 2480.1,
+          "p95_ms": 4083.4,
+          "input_tokens": 63980,
+          "output_tokens": 192,
+          "est_usd": 0.0194,
+          "usd_per_1k": 0.2019
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.75,
+            0.875
+          ],
+          "falsewake": [
+            0.0625,
+            0.1458
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.776119887828827,
+          "caught": 13,
+          "falsewake": 0
+        }
+      },
+      "qwen397b_sym": {
+        "threshold": 0.7772998809814454,
+        "metrics": {
+          "total": 96,
+          "scorable": 96,
+          "positive": 48,
+          "unpos": 48,
+          "caught": 33,
+          "all_caught": 33,
+          "quiet": 48,
+          "falsewake": 2,
+          "extras": 2,
+          "exact": 79,
+          "slot0_recall": "18/24",
+          "slot1_recall": "15/24",
+          "perfect_families": 12,
+          "complete_families": 24
+        },
+        "channels": {
+          "email": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 9,
+            "all_caught": 9,
+            "quiet": 24,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 33,
+            "slot0_recall": "6/12",
+            "slot1_recall": "3/12",
+            "perfect_families": 2,
+            "complete_families": 12
+          },
+          "Slack": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 24,
+            "all_caught": 24,
+            "quiet": 24,
+            "falsewake": 2,
+            "extras": 2,
+            "exact": 46,
+            "slot0_recall": "12/12",
+            "slot1_recall": "12/12",
+            "perfect_families": 10,
+            "complete_families": 12
+          }
+        },
+        "roi": {
+          "n": 96,
+          "wall_s": 33.1,
+          "p50_ms": 2743.3,
+          "p95_ms": 2940.1,
+          "input_tokens": 51238,
+          "output_tokens": 192,
+          "est_usd": 0.0259,
+          "usd_per_1k": 0.2699
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.625,
+            0.75
+          ],
+          "falsewake": [
+            0.0,
+            0.0833
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.880797028541565,
+          "caught": 14,
+          "falsewake": 0
+        }
+      },
+      "wake_binary_v1": {
+        "threshold": 0.0014574897941201927,
+        "metrics": {
+          "total": 96,
+          "scorable": 96,
+          "positive": 48,
+          "unpos": 48,
+          "caught": 47,
+          "all_caught": 47,
+          "quiet": 48,
+          "falsewake": 10,
+          "extras": 10,
+          "exact": 85,
+          "slot0_recall": "24/24",
+          "slot1_recall": "23/24",
+          "perfect_families": 13,
+          "complete_families": 24
+        },
+        "channels": {
+          "email": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 23,
+            "all_caught": 23,
+            "quiet": 24,
+            "falsewake": 4,
+            "extras": 4,
+            "exact": 43,
+            "slot0_recall": "12/12",
+            "slot1_recall": "11/12",
+            "perfect_families": 7,
+            "complete_families": 12
+          },
+          "Slack": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 24,
+            "all_caught": 24,
+            "quiet": 24,
+            "falsewake": 6,
+            "extras": 6,
+            "exact": 42,
+            "slot0_recall": "12/12",
+            "slot1_recall": "12/12",
+            "perfect_families": 6,
+            "complete_families": 12
+          }
+        },
+        "roi": {
+          "n": 96,
+          "wall_s": 32.9,
+          "p50_ms": 2861.5,
+          "p95_ms": 2946.2,
+          "input_tokens": 62046,
+          "output_tokens": 192,
+          "est_usd": 0.0094,
+          "usd_per_1k": 0.0979
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.9583,
+            1.0
+          ],
+          "falsewake": [
+            0.125,
+            0.2917
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9929915666580201,
+          "caught": 23,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 96,
+            "decision_flips": 5,
+            "flip_rate": 0.0521,
+            "max_prob_delta": 0.996809,
+            "permuted_metrics": {
+              "total": 96,
+              "scorable": 96,
+              "positive": 48,
+              "unpos": 48,
+              "caught": 48,
+              "all_caught": 48,
+              "quiet": 48,
+              "falsewake": 12,
+              "extras": 12,
+              "exact": 84,
+              "slot0_recall": "24/24",
+              "slot1_recall": "24/24",
+              "perfect_families": 13,
+              "complete_families": 24
+            }
+          }
+        }
+      },
+      "wake_order_aug_v2": {
+        "threshold": 0.0010327110067009928,
+        "metrics": {
+          "total": 96,
+          "scorable": 96,
+          "positive": 48,
+          "unpos": 48,
+          "caught": 47,
+          "all_caught": 47,
+          "quiet": 48,
+          "falsewake": 11,
+          "extras": 13,
+          "exact": 82,
+          "slot0_recall": "23/24",
+          "slot1_recall": "24/24",
+          "perfect_families": 14,
+          "complete_families": 24
+        },
+        "channels": {
+          "email": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 23,
+            "all_caught": 23,
+            "quiet": 24,
+            "falsewake": 5,
+            "extras": 6,
+            "exact": 41,
+            "slot0_recall": "11/12",
+            "slot1_recall": "12/12",
+            "perfect_families": 8,
+            "complete_families": 12
+          },
+          "Slack": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 24,
+            "all_caught": 24,
+            "quiet": 24,
+            "falsewake": 6,
+            "extras": 7,
+            "exact": 41,
+            "slot0_recall": "12/12",
+            "slot1_recall": "12/12",
+            "perfect_families": 6,
+            "complete_families": 12
+          }
+        },
+        "roi": {
+          "n": 96,
+          "wall_s": 24.5,
+          "p50_ms": 2669.6,
+          "p95_ms": 2941.4,
+          "input_tokens": 62046,
+          "output_tokens": 192,
+          "est_usd": 0.0094,
+          "usd_per_1k": 0.0979
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.9583,
+            1.0
+          ],
+          "falsewake": [
+            0.1458,
+            0.3125
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9814117550849916,
+          "caught": 9,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 96,
+            "decision_flips": 12,
+            "flip_rate": 0.125,
+            "max_prob_delta": 0.91446,
+            "permuted_metrics": {
+              "total": 96,
+              "scorable": 96,
+              "positive": 48,
+              "unpos": 48,
+              "caught": 48,
+              "all_caught": 48,
+              "quiet": 48,
+              "falsewake": 14,
+              "extras": 17,
+              "exact": 79,
+              "slot0_recall": "24/24",
+              "slot1_recall": "24/24",
+              "perfect_families": 11,
+              "complete_families": 24
+            }
+          }
+        }
+      },
+      "wake_sym_v2": {
+        "threshold": 0.9997929930686952,
+        "metrics": {
+          "total": 96,
+          "scorable": 96,
+          "positive": 48,
+          "unpos": 48,
+          "caught": 45,
+          "all_caught": 45,
+          "quiet": 48,
+          "falsewake": 4,
+          "extras": 4,
+          "exact": 89,
+          "slot0_recall": "23/24",
+          "slot1_recall": "22/24",
+          "perfect_families": 19,
+          "complete_families": 24
+        },
+        "channels": {
+          "email": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 24,
+            "all_caught": 24,
+            "quiet": 24,
+            "falsewake": 2,
+            "extras": 2,
+            "exact": 46,
+            "slot0_recall": "12/12",
+            "slot1_recall": "12/12",
+            "perfect_families": 10,
+            "complete_families": 12
+          },
+          "Slack": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 21,
+            "all_caught": 21,
+            "quiet": 24,
+            "falsewake": 2,
+            "extras": 2,
+            "exact": 43,
+            "slot0_recall": "11/12",
+            "slot1_recall": "10/12",
+            "perfect_families": 9,
+            "complete_families": 12
+          }
+        },
+        "roi": {
+          "n": 96,
+          "wall_s": 25.4,
+          "p50_ms": 2696.7,
+          "p95_ms": 2921.3,
+          "input_tokens": 63980,
+          "output_tokens": 192,
+          "est_usd": 0.0097,
+          "usd_per_1k": 0.101
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.9167,
+            0.9583
+          ],
+          "falsewake": [
+            0.0208,
+            0.1458
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9999923706054689,
+          "caught": 18,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 96,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 96,
+              "scorable": 96,
+              "positive": 48,
+              "unpos": 48,
+              "caught": 45,
+              "all_caught": 45,
+              "quiet": 48,
+              "falsewake": 4,
+              "extras": 4,
+              "exact": 89,
+              "slot0_recall": "23/24",
+              "slot1_recall": "22/24",
+              "perfect_families": 19,
+              "complete_families": 24
+            }
+          }
+        }
+      },
+      "mini_sym_s42": {
+        "threshold": 0.9999524354934693,
+        "metrics": {
+          "total": 96,
+          "scorable": 96,
+          "positive": 48,
+          "unpos": 48,
+          "caught": 34,
+          "all_caught": 34,
+          "quiet": 48,
+          "falsewake": 4,
+          "extras": 4,
+          "exact": 78,
+          "slot0_recall": "19/24",
+          "slot1_recall": "15/24",
+          "perfect_families": 12,
+          "complete_families": 24
+        },
+        "channels": {
+          "email": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 21,
+            "all_caught": 21,
+            "quiet": 24,
+            "falsewake": 2,
+            "extras": 2,
+            "exact": 43,
+            "slot0_recall": "11/12",
+            "slot1_recall": "10/12",
+            "perfect_families": 8,
+            "complete_families": 12
+          },
+          "Slack": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 13,
+            "all_caught": 13,
+            "quiet": 24,
+            "falsewake": 2,
+            "extras": 2,
+            "exact": 35,
+            "slot0_recall": "8/12",
+            "slot1_recall": "5/12",
+            "perfect_families": 4,
+            "complete_families": 12
+          }
+        },
+        "roi": {
+          "n": 96,
+          "wall_s": 23.1,
+          "p50_ms": 2185.1,
+          "p95_ms": 2961.5,
+          "input_tokens": 63980,
+          "output_tokens": 192,
+          "est_usd": 0.0097,
+          "usd_per_1k": 0.101
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.6458,
+            0.7708
+          ],
+          "falsewake": [
+            0.0208,
+            0.1458
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9999965429306031,
+          "caught": 0,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 96,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 96,
+              "scorable": 96,
+              "positive": 48,
+              "unpos": 48,
+              "caught": 34,
+              "all_caught": 34,
+              "quiet": 48,
+              "falsewake": 4,
+              "extras": 4,
+              "exact": 78,
+              "slot0_recall": "19/24",
+              "slot1_recall": "15/24",
+              "perfect_families": 12,
+              "complete_families": 24
+            }
+          }
+        }
+      },
+      "qwen4b_order_aug_s31": {
+        "threshold": 0.009708476252853872,
+        "metrics": {
+          "total": 96,
+          "scorable": 96,
+          "positive": 48,
+          "unpos": 48,
+          "caught": 38,
+          "all_caught": 38,
+          "quiet": 48,
+          "falsewake": 4,
+          "extras": 7,
+          "exact": 82,
+          "slot0_recall": "20/24",
+          "slot1_recall": "18/24",
+          "perfect_families": 16,
+          "complete_families": 24
+        },
+        "channels": {
+          "email": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 17,
+            "all_caught": 17,
+            "quiet": 24,
+            "falsewake": 1,
+            "extras": 3,
+            "exact": 40,
+            "slot0_recall": "9/12",
+            "slot1_recall": "8/12",
+            "perfect_families": 8,
+            "complete_families": 12
+          },
+          "Slack": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 21,
+            "all_caught": 21,
+            "quiet": 24,
+            "falsewake": 3,
+            "extras": 4,
+            "exact": 42,
+            "slot0_recall": "11/12",
+            "slot1_recall": "10/12",
+            "perfect_families": 8,
+            "complete_families": 12
+          }
+        },
+        "roi": {
+          "n": 96,
+          "wall_s": 27.3,
+          "p50_ms": 2854.4,
+          "p95_ms": 3022.0,
+          "input_tokens": 48374,
+          "output_tokens": 192,
+          "est_usd": 0.0073,
+          "usd_per_1k": 0.0765
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.75,
+            0.8333
+          ],
+          "falsewake": [
+            0.0208,
+            0.1458
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9999938011169435,
+          "caught": 5,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 96,
+            "decision_flips": 3,
+            "flip_rate": 0.0312,
+            "max_prob_delta": 0.929587,
+            "permuted_metrics": {
+              "total": 96,
+              "scorable": 96,
+              "positive": 48,
+              "unpos": 48,
+              "caught": 39,
+              "all_caught": 39,
+              "quiet": 48,
+              "falsewake": 4,
+              "extras": 7,
+              "exact": 83,
+              "slot0_recall": "20/24",
+              "slot1_recall": "19/24",
+              "perfect_families": 17,
+              "complete_families": 24
+            }
+          }
+        }
+      },
+      "qwen4b_sym_s31": {
+        "threshold": 0.20181322097778323,
+        "metrics": {
+          "total": 96,
+          "scorable": 96,
+          "positive": 48,
+          "unpos": 48,
+          "caught": 42,
+          "all_caught": 42,
+          "quiet": 48,
+          "falsewake": 2,
+          "extras": 2,
+          "exact": 88,
+          "slot0_recall": "22/24",
+          "slot1_recall": "20/24",
+          "perfect_families": 18,
+          "complete_families": 24
+        },
+        "channels": {
+          "email": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 21,
+            "all_caught": 21,
+            "quiet": 24,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 45,
+            "slot0_recall": "11/12",
+            "slot1_recall": "10/12",
+            "perfect_families": 10,
+            "complete_families": 12
+          },
+          "Slack": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 21,
+            "all_caught": 21,
+            "quiet": 24,
+            "falsewake": 2,
+            "extras": 2,
+            "exact": 43,
+            "slot0_recall": "11/12",
+            "slot1_recall": "10/12",
+            "perfect_families": 8,
+            "complete_families": 12
+          }
+        },
+        "roi": {
+          "n": 96,
+          "wall_s": 26.9,
+          "p50_ms": 2874.1,
+          "p95_ms": 3088.0,
+          "input_tokens": 51238,
+          "output_tokens": 192,
+          "est_usd": 0.0078,
+          "usd_per_1k": 0.081
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.8125,
+            0.9375
+          ],
+          "falsewake": [
+            0.0,
+            0.0833
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.46879065036773687,
+          "caught": 35,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 96,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 96,
+              "scorable": 96,
+              "positive": 48,
+              "unpos": 48,
+              "caught": 42,
+              "all_caught": 42,
+              "quiet": 48,
+              "falsewake": 2,
+              "extras": 2,
+              "exact": 88,
+              "slot0_recall": "22/24",
+              "slot1_recall": "20/24",
+              "perfect_families": 18,
+              "complete_families": 24
+            }
+          }
+        }
+      },
+      "qwen4b_sym_s42": {
+        "threshold": 0.9706877470016481,
+        "metrics": {
+          "total": 96,
+          "scorable": 96,
+          "positive": 48,
+          "unpos": 48,
+          "caught": 32,
+          "all_caught": 32,
+          "quiet": 48,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 80,
+          "slot0_recall": "17/24",
+          "slot1_recall": "15/24",
+          "perfect_families": 14,
+          "complete_families": 24
+        },
+        "channels": {
+          "email": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 14,
+            "all_caught": 14,
+            "quiet": 24,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 38,
+            "slot0_recall": "8/12",
+            "slot1_recall": "6/12",
+            "perfect_families": 6,
+            "complete_families": 12
+          },
+          "Slack": {
+            "total": 48,
+            "scorable": 48,
+            "positive": 24,
+            "unpos": 24,
+            "caught": 18,
+            "all_caught": 18,
+            "quiet": 24,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 42,
+            "slot0_recall": "9/12",
+            "slot1_recall": "9/12",
+            "perfect_families": 8,
+            "complete_families": 12
+          }
+        },
+        "roi": {
+          "n": 96,
+          "wall_s": 27.1,
+          "p50_ms": 2894.4,
+          "p95_ms": 3141.5,
+          "input_tokens": 51238,
+          "output_tokens": 192,
+          "est_usd": 0.0078,
+          "usd_per_1k": 0.081
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.6042,
+            0.7292
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9149009585380555,
+          "caught": 36,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 96,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 96,
+              "scorable": 96,
+              "positive": 48,
+              "unpos": 48,
+              "caught": 32,
+              "all_caught": 32,
+              "quiet": 48,
+              "falsewake": 0,
+              "extras": 0,
+              "exact": 80,
+              "slot0_recall": "17/24",
+              "slot1_recall": "15/24",
+              "perfect_families": 14,
+              "complete_families": 24
+            }
+          }
+        }
+      }
+    }
+  },
+  "wake_challenge": {
+    "suite": "wake_challenge",
+    "test_split": "reserved",
+    "k_candidates": 2,
+    "dev_false_budget": 0,
+    "models": {
+      "prev_agent_qmark": {
+        "metrics": {
+          "total": 40,
+          "scorable": 38,
+          "positive": 20,
+          "unpos": 15,
+          "caught": 2,
+          "all_caught": 2,
+          "quiet": 18,
+          "falsewake": 6,
+          "extras": 7,
+          "exact": 14,
+          "slot0_recall": "1/5",
+          "slot1_recall": "1/10"
+        },
+        "channels": {
+          "email": {
+            "total": 20,
+            "scorable": 20,
+            "positive": 10,
+            "unpos": 7,
+            "caught": 1,
+            "all_caught": 1,
+            "quiet": 10,
+            "falsewake": 2,
+            "extras": 3,
+            "exact": 9,
+            "slot0_recall": "1/2",
+            "slot1_recall": "0/5"
+          },
+          "Slack": {
+            "total": 20,
+            "scorable": 18,
+            "positive": 10,
+            "unpos": 8,
+            "caught": 1,
+            "all_caught": 1,
+            "quiet": 8,
+            "falsewake": 4,
+            "extras": 4,
+            "exact": 5,
+            "slot0_recall": "0/3",
+            "slot1_recall": "1/5"
+          }
+        }
+      },
+      "jev": {
+        "metrics": {
+          "total": 40,
+          "scorable": 38,
+          "positive": 20,
+          "unpos": 15,
+          "caught": 1,
+          "all_caught": 6,
+          "quiet": 18,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 24,
+          "slot0_recall": "0/5",
+          "slot1_recall": "1/10"
+        },
+        "channels": {
+          "email": {
+            "total": 20,
+            "scorable": 20,
+            "positive": 10,
+            "unpos": 7,
+            "caught": 1,
+            "all_caught": 4,
+            "quiet": 10,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 14,
+            "slot0_recall": "0/2",
+            "slot1_recall": "1/5"
+          },
+          "Slack": {
+            "total": 20,
+            "scorable": 18,
+            "positive": 10,
+            "unpos": 8,
+            "caught": 0,
+            "all_caught": 2,
+            "quiet": 8,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 10,
+            "slot0_recall": "0/3",
+            "slot1_recall": "0/5"
+          }
+        },
+        "roi": {
+          "n": 40,
+          "wall_s": 0.0,
+          "p50_ms": 208.0,
+          "p95_ms": 405,
+          "input_tokens": 42963,
+          "output_tokens": 5480,
+          "est_usd": 0.0018,
+          "usd_per_1k": 0.0451
+        }
+      },
+      "base_flat": {
+        "threshold": 0.9657270908355714,
+        "metrics": {
+          "total": 40,
+          "scorable": 38,
+          "positive": 20,
+          "unpos": 15,
+          "caught": 1,
+          "all_caught": 1,
+          "quiet": 18,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 19,
+          "slot0_recall": "1/5",
+          "slot1_recall": "0/10"
+        },
+        "channels": {
+          "email": {
+            "total": 20,
+            "scorable": 20,
+            "positive": 10,
+            "unpos": 7,
+            "caught": 1,
+            "all_caught": 1,
+            "quiet": 10,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 11,
+            "slot0_recall": "1/2",
+            "slot1_recall": "0/5"
+          },
+          "Slack": {
+            "total": 20,
+            "scorable": 18,
+            "positive": 10,
+            "unpos": 8,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 8,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 8,
+            "slot0_recall": "0/3",
+            "slot1_recall": "0/5"
+          }
+        },
+        "roi": {
+          "n": 40,
+          "wall_s": 67.4,
+          "p50_ms": 2284.1,
+          "p95_ms": 3397.1,
+          "input_tokens": 21670,
+          "output_tokens": 80,
+          "est_usd": 0.0033,
+          "usd_per_1k": 0.0823
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            -0.1333,
+            0.1333
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9576181769371034,
+          "caught": 2,
+          "falsewake": 0
+        }
+      },
+      "base_sym": {
+        "threshold": 0.8919571638107301,
+        "metrics": {
+          "total": 40,
+          "scorable": 38,
+          "positive": 20,
+          "unpos": 15,
+          "caught": 3,
+          "all_caught": 3,
+          "quiet": 18,
+          "falsewake": 1,
+          "extras": 2,
+          "exact": 19,
+          "slot0_recall": "0/5",
+          "slot1_recall": "3/10"
+        },
+        "channels": {
+          "email": {
+            "total": 20,
+            "scorable": 20,
+            "positive": 10,
+            "unpos": 7,
+            "caught": 3,
+            "all_caught": 3,
+            "quiet": 10,
+            "falsewake": 1,
+            "extras": 2,
+            "exact": 11,
+            "slot0_recall": "0/2",
+            "slot1_recall": "3/5"
+          },
+          "Slack": {
+            "total": 20,
+            "scorable": 18,
+            "positive": 10,
+            "unpos": 8,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 8,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 8,
+            "slot0_recall": "0/3",
+            "slot1_recall": "0/5"
+          }
+        },
+        "roi": {
+          "n": 40,
+          "wall_s": 13.0,
+          "p50_ms": 2708.0,
+          "p95_ms": 2914.8,
+          "input_tokens": 22584,
+          "output_tokens": 80,
+          "est_usd": 0.0034,
+          "usd_per_1k": 0.0857
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0,
+            0.2667
+          ],
+          "falsewake": [
+            0.0,
+            0.1667
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9550113677978517,
+          "caught": 1,
+          "falsewake": 0
+        }
+      },
+      "qwen4b_base_sym": {
+        "threshold": 0.34864518046379095,
+        "metrics": {
+          "total": 40,
+          "scorable": 38,
+          "positive": 20,
+          "unpos": 15,
+          "caught": 0,
+          "all_caught": 0,
+          "quiet": 18,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 18,
+          "slot0_recall": "0/5",
+          "slot1_recall": "0/10"
+        },
+        "channels": {
+          "email": {
+            "total": 20,
+            "scorable": 20,
+            "positive": 10,
+            "unpos": 7,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 10,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 10,
+            "slot0_recall": "0/2",
+            "slot1_recall": "0/5"
+          },
+          "Slack": {
+            "total": 20,
+            "scorable": 18,
+            "positive": 10,
+            "unpos": 8,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 8,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 8,
+            "slot0_recall": "0/3",
+            "slot1_recall": "0/5"
+          }
+        },
+        "roi": {
+          "n": 40,
+          "wall_s": 14.5,
+          "p50_ms": 2862.4,
+          "p95_ms": 2991.2,
+          "input_tokens": 18004,
+          "output_tokens": 80,
+          "est_usd": 0.0027,
+          "usd_per_1k": 0.0684
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            -0.2,
+            0.0
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.3486451208591462,
+          "caught": 1,
+          "falsewake": 0
+        }
+      },
+      "inkling_small_sym": {
+        "threshold": 0.7985141277313234,
+        "metrics": {
+          "total": 40,
+          "scorable": 38,
+          "positive": 20,
+          "unpos": 15,
+          "caught": 7,
+          "all_caught": 9,
+          "quiet": 18,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 27,
+          "slot0_recall": "2/5",
+          "slot1_recall": "5/10"
+        },
+        "channels": {
+          "email": {
+            "total": 20,
+            "scorable": 20,
+            "positive": 10,
+            "unpos": 7,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 10,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 10,
+            "slot0_recall": "0/2",
+            "slot1_recall": "0/5"
+          },
+          "Slack": {
+            "total": 20,
+            "scorable": 18,
+            "positive": 10,
+            "unpos": 8,
+            "caught": 7,
+            "all_caught": 9,
+            "quiet": 8,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 17,
+            "slot0_recall": "2/3",
+            "slot1_recall": "5/5"
+          }
+        },
+        "roi": {
+          "n": 40,
+          "wall_s": 14.9,
+          "p50_ms": 2881.3,
+          "p95_ms": 2938.6,
+          "input_tokens": 22584,
+          "output_tokens": 80,
+          "est_usd": 0.0069,
+          "usd_per_1k": 0.1714
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.2,
+            0.5333
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.5559456944465638,
+          "caught": 9,
+          "falsewake": 0
+        }
+      },
+      "qwen397b_sym": {
+        "threshold": 0.8175745010375978,
+        "metrics": {
+          "total": 40,
+          "scorable": 38,
+          "positive": 20,
+          "unpos": 15,
+          "caught": 4,
+          "all_caught": 7,
+          "quiet": 18,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 25,
+          "slot0_recall": "2/5",
+          "slot1_recall": "2/10"
+        },
+        "channels": {
+          "email": {
+            "total": 20,
+            "scorable": 20,
+            "positive": 10,
+            "unpos": 7,
+            "caught": 0,
+            "all_caught": 1,
+            "quiet": 10,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 11,
+            "slot0_recall": "0/2",
+            "slot1_recall": "0/5"
+          },
+          "Slack": {
+            "total": 20,
+            "scorable": 18,
+            "positive": 10,
+            "unpos": 8,
+            "caught": 4,
+            "all_caught": 6,
+            "quiet": 8,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 14,
+            "slot0_recall": "2/3",
+            "slot1_recall": "2/5"
+          }
+        },
+        "roi": {
+          "n": 40,
+          "wall_s": 13.9,
+          "p50_ms": 2863.5,
+          "p95_ms": 3126.3,
+          "input_tokens": 18004,
+          "output_tokens": 80,
+          "est_usd": 0.0091,
+          "usd_per_1k": 0.2281
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0,
+            0.4
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.6370308399200441,
+          "caught": 11,
+          "falsewake": 0
+        }
+      },
+      "wake_binary_v1": {
+        "threshold": 3.125635339529254e-05,
+        "metrics": {
+          "total": 40,
+          "scorable": 38,
+          "positive": 20,
+          "unpos": 15,
+          "caught": 14,
+          "all_caught": 17,
+          "quiet": 18,
+          "falsewake": 2,
+          "extras": 2,
+          "exact": 33,
+          "slot0_recall": "5/5",
+          "slot1_recall": "9/10"
+        },
+        "channels": {
+          "email": {
+            "total": 20,
+            "scorable": 20,
+            "positive": 10,
+            "unpos": 7,
+            "caught": 6,
+            "all_caught": 7,
+            "quiet": 10,
+            "falsewake": 2,
+            "extras": 2,
+            "exact": 15,
+            "slot0_recall": "2/2",
+            "slot1_recall": "4/5"
+          },
+          "Slack": {
+            "total": 20,
+            "scorable": 18,
+            "positive": 10,
+            "unpos": 8,
+            "caught": 8,
+            "all_caught": 10,
+            "quiet": 8,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 18,
+            "slot0_recall": "3/3",
+            "slot1_recall": "5/5"
+          }
+        },
+        "roi": {
+          "n": 40,
+          "wall_s": 11.3,
+          "p50_ms": 1915.5,
+          "p95_ms": 2901.8,
+          "input_tokens": 21610,
+          "output_tokens": 80,
+          "est_usd": 0.0033,
+          "usd_per_1k": 0.082
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.7333,
+            1.0
+          ],
+          "falsewake": [
+            0.0,
+            0.2222
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.8244185447692872,
+          "caught": 14,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 40,
+            "decision_flips": 4,
+            "flip_rate": 0.1,
+            "max_prob_delta": 0.973489,
+            "permuted_metrics": {
+              "total": 40,
+              "scorable": 38,
+              "positive": 20,
+              "unpos": 15,
+              "caught": 15,
+              "all_caught": 19,
+              "quiet": 18,
+              "falsewake": 1,
+              "extras": 1,
+              "exact": 36,
+              "slot0_recall": "5/5",
+              "slot1_recall": "10/10"
+            }
+          }
+        }
+      },
+      "wake_order_aug_v2": {
+        "threshold": 0.3875241577625275,
+        "metrics": {
+          "total": 40,
+          "scorable": 38,
+          "positive": 20,
+          "unpos": 15,
+          "caught": 10,
+          "all_caught": 13,
+          "quiet": 18,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 31,
+          "slot0_recall": "4/5",
+          "slot1_recall": "6/10"
+        },
+        "channels": {
+          "email": {
+            "total": 20,
+            "scorable": 20,
+            "positive": 10,
+            "unpos": 7,
+            "caught": 5,
+            "all_caught": 7,
+            "quiet": 10,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 17,
+            "slot0_recall": "2/2",
+            "slot1_recall": "3/5"
+          },
+          "Slack": {
+            "total": 20,
+            "scorable": 18,
+            "positive": 10,
+            "unpos": 8,
+            "caught": 5,
+            "all_caught": 6,
+            "quiet": 8,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 14,
+            "slot0_recall": "2/3",
+            "slot1_recall": "3/5"
+          }
+        },
+        "roi": {
+          "n": 40,
+          "wall_s": 9.7,
+          "p50_ms": 2427.0,
+          "p95_ms": 2914.5,
+          "input_tokens": 21610,
+          "output_tokens": 80,
+          "est_usd": 0.0033,
+          "usd_per_1k": 0.082
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.2667,
+            0.8667
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.01502134930342436,
+          "caught": 14,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 40,
+            "decision_flips": 11,
+            "flip_rate": 0.275,
+            "max_prob_delta": 0.929709,
+            "permuted_metrics": {
+              "total": 40,
+              "scorable": 38,
+              "positive": 20,
+              "unpos": 15,
+              "caught": 8,
+              "all_caught": 10,
+              "quiet": 18,
+              "falsewake": 0,
+              "extras": 0,
+              "exact": 28,
+              "slot0_recall": "1/5",
+              "slot1_recall": "7/10"
+            }
+          }
+        }
+      },
+      "wake_sym_v2": {
+        "threshold": 0.217712476849556,
+        "metrics": {
+          "total": 40,
+          "scorable": 38,
+          "positive": 20,
+          "unpos": 15,
+          "caught": 15,
+          "all_caught": 20,
+          "quiet": 18,
+          "falsewake": 2,
+          "extras": 2,
+          "exact": 36,
+          "slot0_recall": "5/5",
+          "slot1_recall": "10/10"
+        },
+        "channels": {
+          "email": {
+            "total": 20,
+            "scorable": 20,
+            "positive": 10,
+            "unpos": 7,
+            "caught": 7,
+            "all_caught": 10,
+            "quiet": 10,
+            "falsewake": 2,
+            "extras": 2,
+            "exact": 18,
+            "slot0_recall": "2/2",
+            "slot1_recall": "5/5"
+          },
+          "Slack": {
+            "total": 20,
+            "scorable": 18,
+            "positive": 10,
+            "unpos": 8,
+            "caught": 8,
+            "all_caught": 10,
+            "quiet": 8,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 18,
+            "slot0_recall": "3/3",
+            "slot1_recall": "5/5"
+          }
+        },
+        "roi": {
+          "n": 40,
+          "wall_s": 9.6,
+          "p50_ms": 2298.1,
+          "p95_ms": 2931.1,
+          "input_tokens": 22584,
+          "output_tokens": 80,
+          "est_usd": 0.0034,
+          "usd_per_1k": 0.0857
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.8,
+            1.0
+          ],
+          "falsewake": [
+            0.0,
+            0.2222
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9858411550521852,
+          "caught": 15,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 40,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 40,
+              "scorable": 38,
+              "positive": 20,
+              "unpos": 15,
+              "caught": 15,
+              "all_caught": 20,
+              "quiet": 18,
+              "falsewake": 2,
+              "extras": 2,
+              "exact": 36,
+              "slot0_recall": "5/5",
+              "slot1_recall": "10/10"
+            }
+          }
+        }
+      },
+      "mini_sym_s42": {
+        "threshold": 0.9996671676635743,
+        "metrics": {
+          "total": 40,
+          "scorable": 38,
+          "positive": 20,
+          "unpos": 15,
+          "caught": 14,
+          "all_caught": 19,
+          "quiet": 18,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 37,
+          "slot0_recall": "5/5",
+          "slot1_recall": "9/10"
+        },
+        "channels": {
+          "email": {
+            "total": 20,
+            "scorable": 20,
+            "positive": 10,
+            "unpos": 7,
+            "caught": 6,
+            "all_caught": 9,
+            "quiet": 10,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 19,
+            "slot0_recall": "2/2",
+            "slot1_recall": "4/5"
+          },
+          "Slack": {
+            "total": 20,
+            "scorable": 18,
+            "positive": 10,
+            "unpos": 8,
+            "caught": 8,
+            "all_caught": 10,
+            "quiet": 8,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 18,
+            "slot0_recall": "3/3",
+            "slot1_recall": "5/5"
+          }
+        },
+        "roi": {
+          "n": 40,
+          "wall_s": 9.9,
+          "p50_ms": 2486.6,
+          "p95_ms": 2895.1,
+          "input_tokens": 22584,
+          "output_tokens": 80,
+          "est_usd": 0.0034,
+          "usd_per_1k": 0.0857
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.7333,
+            1.0
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.5418837666511537,
+          "caught": 15,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 40,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 40,
+              "scorable": 38,
+              "positive": 20,
+              "unpos": 15,
+              "caught": 14,
+              "all_caught": 19,
+              "quiet": 18,
+              "falsewake": 0,
+              "extras": 0,
+              "exact": 37,
+              "slot0_recall": "5/5",
+              "slot1_recall": "9/10"
+            }
+          }
+        }
+      },
+      "qwen4b_order_aug_s31": {
+        "threshold": 0.991422474384308,
+        "metrics": {
+          "total": 40,
+          "scorable": 38,
+          "positive": 20,
+          "unpos": 15,
+          "caught": 14,
+          "all_caught": 19,
+          "quiet": 18,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 37,
+          "slot0_recall": "5/5",
+          "slot1_recall": "9/10"
+        },
+        "channels": {
+          "email": {
+            "total": 20,
+            "scorable": 20,
+            "positive": 10,
+            "unpos": 7,
+            "caught": 7,
+            "all_caught": 10,
+            "quiet": 10,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 20,
+            "slot0_recall": "2/2",
+            "slot1_recall": "5/5"
+          },
+          "Slack": {
+            "total": 20,
+            "scorable": 18,
+            "positive": 10,
+            "unpos": 8,
+            "caught": 7,
+            "all_caught": 9,
+            "quiet": 8,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 17,
+            "slot0_recall": "3/3",
+            "slot1_recall": "4/5"
+          }
+        },
+        "roi": {
+          "n": 40,
+          "wall_s": 10.4,
+          "p50_ms": 2778.1,
+          "p95_ms": 2987.1,
+          "input_tokens": 16914,
+          "output_tokens": 80,
+          "est_usd": 0.0026,
+          "usd_per_1k": 0.0643
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.7333,
+            1.0
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.3208213150501252,
+          "caught": 14,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 40,
+            "decision_flips": 1,
+            "flip_rate": 0.025,
+            "max_prob_delta": 0.262249,
+            "permuted_metrics": {
+              "total": 40,
+              "scorable": 38,
+              "positive": 20,
+              "unpos": 15,
+              "caught": 13,
+              "all_caught": 18,
+              "quiet": 18,
+              "falsewake": 0,
+              "extras": 0,
+              "exact": 36,
+              "slot0_recall": "4/5",
+              "slot1_recall": "9/10"
+            }
+          }
+        }
+      },
+      "qwen4b_sym_s31": {
+        "threshold": 0.40733343362808233,
+        "metrics": {
+          "total": 40,
+          "scorable": 38,
+          "positive": 20,
+          "unpos": 15,
+          "caught": 10,
+          "all_caught": 15,
+          "quiet": 18,
+          "falsewake": 1,
+          "extras": 2,
+          "exact": 31,
+          "slot0_recall": "5/5",
+          "slot1_recall": "5/10"
+        },
+        "channels": {
+          "email": {
+            "total": 20,
+            "scorable": 20,
+            "positive": 10,
+            "unpos": 7,
+            "caught": 5,
+            "all_caught": 8,
+            "quiet": 10,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 18,
+            "slot0_recall": "2/2",
+            "slot1_recall": "3/5"
+          },
+          "Slack": {
+            "total": 20,
+            "scorable": 18,
+            "positive": 10,
+            "unpos": 8,
+            "caught": 5,
+            "all_caught": 7,
+            "quiet": 8,
+            "falsewake": 1,
+            "extras": 2,
+            "exact": 13,
+            "slot0_recall": "3/3",
+            "slot1_recall": "2/5"
+          }
+        },
+        "roi": {
+          "n": 40,
+          "wall_s": 11.7,
+          "p50_ms": 2883.6,
+          "p95_ms": 2922.7,
+          "input_tokens": 18004,
+          "output_tokens": 80,
+          "est_usd": 0.0027,
+          "usd_per_1k": 0.0684
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.3333,
+            0.8
+          ],
+          "falsewake": [
+            0.0,
+            0.1667
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.7310585975646974,
+          "caught": 7,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 40,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 40,
+              "scorable": 38,
+              "positive": 20,
+              "unpos": 15,
+              "caught": 10,
+              "all_caught": 15,
+              "quiet": 18,
+              "falsewake": 1,
+              "extras": 2,
+              "exact": 31,
+              "slot0_recall": "5/5",
+              "slot1_recall": "5/10"
+            }
+          }
+        }
+      },
+      "qwen4b_sym_s42": {
+        "threshold": 0.08509904891252519,
+        "metrics": {
+          "total": 40,
+          "scorable": 38,
+          "positive": 20,
+          "unpos": 15,
+          "caught": 13,
+          "all_caught": 18,
+          "quiet": 18,
+          "falsewake": 3,
+          "extras": 4,
+          "exact": 32,
+          "slot0_recall": "5/5",
+          "slot1_recall": "8/10"
+        },
+        "channels": {
+          "email": {
+            "total": 20,
+            "scorable": 20,
+            "positive": 10,
+            "unpos": 7,
+            "caught": 7,
+            "all_caught": 10,
+            "quiet": 10,
+            "falsewake": 1,
+            "extras": 1,
+            "exact": 19,
+            "slot0_recall": "2/2",
+            "slot1_recall": "5/5"
+          },
+          "Slack": {
+            "total": 20,
+            "scorable": 18,
+            "positive": 10,
+            "unpos": 8,
+            "caught": 6,
+            "all_caught": 8,
+            "quiet": 8,
+            "falsewake": 2,
+            "extras": 3,
+            "exact": 13,
+            "slot0_recall": "3/3",
+            "slot1_recall": "3/5"
+          }
+        },
+        "roi": {
+          "n": 40,
+          "wall_s": 11.7,
+          "p50_ms": 2897.3,
+          "p95_ms": 2955.2,
+          "input_tokens": 18004,
+          "output_tokens": 80,
+          "est_usd": 0.0027,
+          "usd_per_1k": 0.0684
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.6,
+            1.0
+          ],
+          "falsewake": [
+            0.0556,
+            0.3333
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.6791787147521974,
+          "caught": 8,
+          "falsewake": 0
+        },
+        "order_invariance": {
+          "rev": {
+            "total_turns": 40,
+            "decision_flips": 0,
+            "flip_rate": 0.0,
+            "max_prob_delta": 0.0,
+            "permuted_metrics": {
+              "total": 40,
+              "scorable": 38,
+              "positive": 20,
+              "unpos": 15,
+              "caught": 13,
+              "all_caught": 18,
+              "quiet": 18,
+              "falsewake": 3,
+              "extras": 4,
+              "exact": 32,
+              "slot0_recall": "5/5",
+              "slot1_recall": "8/10"
+            }
+          }
+        }
+      }
+    }
+  },
+  "wake_confirmation": {
+    "suite": "wake_confirmation",
+    "test_split": "confirmation",
+    "k_candidates": 2,
+    "dev_false_budget": 0,
+    "models": {
+      "prev_agent_qmark": {
+        "metrics": {
+          "total": 800,
+          "scorable": 527,
+          "positive": 93,
+          "unpos": 74,
+          "caught": 44,
+          "all_caught": 57,
+          "quiet": 434,
+          "falsewake": 25,
+          "extras": 25,
+          "exact": 466,
+          "slot0_recall": "29/39",
+          "slot1_recall": "15/35"
+        },
+        "channels": {
+          "email": {
+            "total": 400,
+            "scorable": 236,
+            "positive": 50,
+            "unpos": 37,
+            "caught": 28,
+            "all_caught": 36,
+            "quiet": 186,
+            "falsewake": 7,
+            "extras": 7,
+            "exact": 215,
+            "slot0_recall": "20/23",
+            "slot1_recall": "8/14"
+          },
+          "Slack": {
+            "total": 400,
+            "scorable": 291,
+            "positive": 43,
+            "unpos": 37,
+            "caught": 16,
+            "all_caught": 21,
+            "quiet": 248,
+            "falsewake": 18,
+            "extras": 18,
+            "exact": 251,
+            "slot0_recall": "9/16",
+            "slot1_recall": "7/21"
+          }
+        }
+      },
+      "jev": {
+        "metrics": {
+          "total": 800,
+          "scorable": 527,
+          "positive": 93,
+          "unpos": 74,
+          "caught": 2,
+          "all_caught": 9,
+          "quiet": 434,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 443,
+          "slot0_recall": "1/39",
+          "slot1_recall": "1/35"
+        },
+        "channels": {
+          "email": {
+            "total": 400,
+            "scorable": 236,
+            "positive": 50,
+            "unpos": 37,
+            "caught": 2,
+            "all_caught": 5,
+            "quiet": 186,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 191,
+            "slot0_recall": "1/23",
+            "slot1_recall": "1/14"
+          },
+          "Slack": {
+            "total": 400,
+            "scorable": 291,
+            "positive": 43,
+            "unpos": 37,
+            "caught": 0,
+            "all_caught": 4,
+            "quiet": 248,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 252,
+            "slot0_recall": "0/16",
+            "slot1_recall": "0/21"
+          }
+        },
+        "roi": {
+          "n": 800,
+          "wall_s": 0.0,
+          "p50_ms": 206.5,
+          "p95_ms": 278.9,
+          "input_tokens": 1067048,
+          "output_tokens": 109600,
+          "est_usd": 0.0448,
+          "usd_per_1k": 0.056
+        }
+      },
+      "base_flat": {
+        "threshold": 0.9985387325286866,
+        "metrics": {
+          "total": 800,
+          "scorable": 527,
+          "positive": 93,
+          "unpos": 74,
+          "caught": 0,
+          "all_caught": 3,
+          "quiet": 434,
+          "falsewake": 6,
+          "extras": 6,
+          "exact": 431,
+          "slot0_recall": "0/39",
+          "slot1_recall": "0/35"
+        },
+        "channels": {
+          "email": {
+            "total": 400,
+            "scorable": 236,
+            "positive": 50,
+            "unpos": 37,
+            "caught": 0,
+            "all_caught": 3,
+            "quiet": 186,
+            "falsewake": 6,
+            "extras": 6,
+            "exact": 183,
+            "slot0_recall": "0/23",
+            "slot1_recall": "0/14"
+          },
+          "Slack": {
+            "total": 400,
+            "scorable": 291,
+            "positive": 43,
+            "unpos": 37,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 248,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 248,
+            "slot0_recall": "0/16",
+            "slot1_recall": "0/21"
+          }
+        },
+        "roi": {
+          "n": 800,
+          "wall_s": 565.2,
+          "p50_ms": 1987.2,
+          "p95_ms": 2811.5,
+          "input_tokens": 900796,
+          "output_tokens": 1600,
+          "est_usd": 0.1359,
+          "usd_per_1k": 0.1699
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            -0.0676,
+            0.0
+          ],
+          "falsewake": [
+            0.0046,
+            0.0253
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9997264742851258,
+          "caught": 0,
+          "falsewake": 0
+        }
+      },
+      "base_sym": {
+        "threshold": 0.9992171525955201,
+        "metrics": {
+          "total": 800,
+          "scorable": 527,
+          "positive": 93,
+          "unpos": 74,
+          "caught": 1,
+          "all_caught": 1,
+          "quiet": 434,
+          "falsewake": 2,
+          "extras": 2,
+          "exact": 433,
+          "slot0_recall": "0/39",
+          "slot1_recall": "1/35"
+        },
+        "channels": {
+          "email": {
+            "total": 400,
+            "scorable": 236,
+            "positive": 50,
+            "unpos": 37,
+            "caught": 1,
+            "all_caught": 1,
+            "quiet": 186,
+            "falsewake": 2,
+            "extras": 2,
+            "exact": 185,
+            "slot0_recall": "0/23",
+            "slot1_recall": "1/14"
+          },
+          "Slack": {
+            "total": 400,
+            "scorable": 291,
+            "positive": 43,
+            "unpos": 37,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 248,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 248,
+            "slot0_recall": "0/16",
+            "slot1_recall": "0/21"
+          }
+        },
+        "roi": {
+          "n": 800,
+          "wall_s": 215.4,
+          "p50_ms": 2658.0,
+          "p95_ms": 3746.6,
+          "input_tokens": 917054,
+          "output_tokens": 1600,
+          "est_usd": 0.1384,
+          "usd_per_1k": 0.1729
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            -0.0676,
+            0.027
+          ],
+          "falsewake": [
+            0.0,
+            0.0115
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9996614456176759,
+          "caught": 0,
+          "falsewake": 0
+        }
+      },
+      "qwen4b_base_sym": {
+        "threshold": 0.4378235042095185,
+        "metrics": {
+          "total": 800,
+          "scorable": 527,
+          "positive": 93,
+          "unpos": 74,
+          "caught": 0,
+          "all_caught": 0,
+          "quiet": 434,
+          "falsewake": 3,
+          "extras": 5,
+          "exact": 431,
+          "slot0_recall": "0/39",
+          "slot1_recall": "0/35"
+        },
+        "channels": {
+          "email": {
+            "total": 400,
+            "scorable": 236,
+            "positive": 50,
+            "unpos": 37,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 186,
+            "falsewake": 3,
+            "extras": 5,
+            "exact": 183,
+            "slot0_recall": "0/23",
+            "slot1_recall": "0/14"
+          },
+          "Slack": {
+            "total": 400,
+            "scorable": 291,
+            "positive": 43,
+            "unpos": 37,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 248,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 248,
+            "slot0_recall": "0/16",
+            "slot1_recall": "0/21"
+          }
+        },
+        "roi": {
+          "n": 800,
+          "wall_s": 196.4,
+          "p50_ms": 2626.2,
+          "p95_ms": 2920.1,
+          "input_tokens": 775568,
+          "output_tokens": 1600,
+          "est_usd": 0.1171,
+          "usd_per_1k": 0.1463
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            -0.0676,
+            0.0
+          ],
+          "falsewake": [
+            0.0,
+            0.0161
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.45326182246208196,
+          "caught": 0,
+          "falsewake": 0
+        }
+      },
+      "inkling_small_sym": {
+        "threshold": 0.8486532568931581,
+        "metrics": {
+          "total": 800,
+          "scorable": 527,
+          "positive": 93,
+          "unpos": 74,
+          "caught": 13,
+          "all_caught": 17,
+          "quiet": 434,
+          "falsewake": 0,
+          "extras": 1,
+          "exact": 450,
+          "slot0_recall": "3/39",
+          "slot1_recall": "10/35"
+        },
+        "channels": {
+          "email": {
+            "total": 400,
+            "scorable": 236,
+            "positive": 50,
+            "unpos": 37,
+            "caught": 5,
+            "all_caught": 7,
+            "quiet": 186,
+            "falsewake": 0,
+            "extras": 1,
+            "exact": 192,
+            "slot0_recall": "1/23",
+            "slot1_recall": "4/14"
+          },
+          "Slack": {
+            "total": 400,
+            "scorable": 291,
+            "positive": 43,
+            "unpos": 37,
+            "caught": 8,
+            "all_caught": 10,
+            "quiet": 248,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 258,
+            "slot0_recall": "2/16",
+            "slot1_recall": "6/21"
+          }
+        },
+        "roi": {
+          "n": 800,
+          "wall_s": 201.7,
+          "p50_ms": 2410.9,
+          "p95_ms": 4078.4,
+          "input_tokens": 917054,
+          "output_tokens": 1600,
+          "est_usd": 0.2767,
+          "usd_per_1k": 0.3459
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.0676,
+            0.2432
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.8348359465599061,
+          "caught": 13,
+          "falsewake": 0
+        }
+      },
+      "qwen397b_sym": {
+        "threshold": 0.7772998809814454,
+        "metrics": {
+          "total": 800,
+          "scorable": 527,
+          "positive": 93,
+          "unpos": 74,
+          "caught": 2,
+          "all_caught": 4,
+          "quiet": 434,
+          "falsewake": 1,
+          "extras": 2,
+          "exact": 437,
+          "slot0_recall": "0/39",
+          "slot1_recall": "2/35"
+        },
+        "channels": {
+          "email": {
+            "total": 400,
+            "scorable": 236,
+            "positive": 50,
+            "unpos": 37,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 186,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 186,
+            "slot0_recall": "0/23",
+            "slot1_recall": "0/14"
+          },
+          "Slack": {
+            "total": 400,
+            "scorable": 291,
+            "positive": 43,
+            "unpos": 37,
+            "caught": 2,
+            "all_caught": 4,
+            "quiet": 248,
+            "falsewake": 1,
+            "extras": 2,
+            "exact": 251,
+            "slot0_recall": "0/16",
+            "slot1_recall": "2/21"
+          }
+        },
+        "roi": {
+          "n": 800,
+          "wall_s": 207.2,
+          "p50_ms": 2654.6,
+          "p95_ms": 2993.9,
+          "input_tokens": 775568,
+          "output_tokens": 1600,
+          "est_usd": 0.3902,
+          "usd_per_1k": 0.4877
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            -0.0541,
+            0.0541
+          ],
+          "falsewake": [
+            0.0,
+            0.0069
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.8519527316093446,
+          "caught": 0,
+          "falsewake": 0
+        }
+      },
+      "wake_binary_v1": {
+        "threshold": 0.03953275084495545,
+        "metrics": {
+          "total": 800,
+          "scorable": 527,
+          "positive": 93,
+          "unpos": 74,
+          "caught": 19,
+          "all_caught": 30,
+          "quiet": 434,
+          "falsewake": 2,
+          "extras": 2,
+          "exact": 462,
+          "slot0_recall": "15/39",
+          "slot1_recall": "4/35"
+        },
+        "channels": {
+          "email": {
+            "total": 400,
+            "scorable": 236,
+            "positive": 50,
+            "unpos": 37,
+            "caught": 12,
+            "all_caught": 18,
+            "quiet": 186,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 204,
+            "slot0_recall": "10/23",
+            "slot1_recall": "2/14"
+          },
+          "Slack": {
+            "total": 400,
+            "scorable": 291,
+            "positive": 43,
+            "unpos": 37,
+            "caught": 7,
+            "all_caught": 12,
+            "quiet": 248,
+            "falsewake": 2,
+            "extras": 2,
+            "exact": 258,
+            "slot0_recall": "5/16",
+            "slot1_recall": "2/21"
+          }
+        },
+        "roi": {
+          "n": 800,
+          "wall_s": 196.5,
+          "p50_ms": 2671.6,
+          "p95_ms": 2899.2,
+          "input_tokens": 897066,
+          "output_tokens": 1600,
+          "est_usd": 0.1354,
+          "usd_per_1k": 0.1692
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.1351,
+            0.3378
+          ],
+          "falsewake": [
+            0.0,
+            0.0115
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.46757727861404424,
+          "caught": 14,
+          "falsewake": 0
+        }
+      },
+      "wake_order_aug_v2": {
+        "threshold": 0.8963499069213868,
+        "metrics": {
+          "total": 800,
+          "scorable": 527,
+          "positive": 93,
+          "unpos": 74,
+          "caught": 0,
+          "all_caught": 0,
+          "quiet": 434,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 434,
+          "slot0_recall": "0/39",
+          "slot1_recall": "0/35"
+        },
+        "channels": {
+          "email": {
+            "total": 400,
+            "scorable": 236,
+            "positive": 50,
+            "unpos": 37,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 186,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 186,
+            "slot0_recall": "0/23",
+            "slot1_recall": "0/14"
+          },
+          "Slack": {
+            "total": 400,
+            "scorable": 291,
+            "positive": 43,
+            "unpos": 37,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 248,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 248,
+            "slot0_recall": "0/16",
+            "slot1_recall": "0/21"
+          }
+        },
+        "roi": {
+          "n": 800,
+          "wall_s": 189.3,
+          "p50_ms": 2408.9,
+          "p95_ms": 2900.4,
+          "input_tokens": 897066,
+          "output_tokens": 1600,
+          "est_usd": 0.1354,
+          "usd_per_1k": 0.1692
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            -0.0676,
+            0.0
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.8897591829299928,
+          "caught": 0,
+          "falsewake": 0
+        }
+      },
+      "wake_sym_v2": {
+        "threshold": 0.9911978840827943,
+        "metrics": {
+          "total": 800,
+          "scorable": 527,
+          "positive": 93,
+          "unpos": 74,
+          "caught": 45,
+          "all_caught": 60,
+          "quiet": 434,
+          "falsewake": 10,
+          "extras": 10,
+          "exact": 484,
+          "slot0_recall": "23/39",
+          "slot1_recall": "22/35"
+        },
+        "channels": {
+          "email": {
+            "total": 400,
+            "scorable": 236,
+            "positive": 50,
+            "unpos": 37,
+            "caught": 20,
+            "all_caught": 29,
+            "quiet": 186,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 215,
+            "slot0_recall": "13/23",
+            "slot1_recall": "7/14"
+          },
+          "Slack": {
+            "total": 400,
+            "scorable": 291,
+            "positive": 43,
+            "unpos": 37,
+            "caught": 25,
+            "all_caught": 31,
+            "quiet": 248,
+            "falsewake": 10,
+            "extras": 10,
+            "exact": 269,
+            "slot0_recall": "10/16",
+            "slot1_recall": "15/21"
+          }
+        },
+        "roi": {
+          "n": 800,
+          "wall_s": 199.4,
+          "p50_ms": 2659.9,
+          "p95_ms": 2912.5,
+          "input_tokens": 917054,
+          "output_tokens": 1600,
+          "est_usd": 0.1384,
+          "usd_per_1k": 0.1729
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.473,
+            0.6892
+          ],
+          "falsewake": [
+            0.0092,
+            0.0369
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9999577999114991,
+          "caught": 2,
+          "falsewake": 0
+        }
+      },
+      "mini_sym_s42": {
+        "threshold": 0.845731019973755,
+        "metrics": {
+          "total": 800,
+          "scorable": 527,
+          "positive": 93,
+          "unpos": 74,
+          "caught": 51,
+          "all_caught": 67,
+          "quiet": 434,
+          "falsewake": 15,
+          "extras": 15,
+          "exact": 486,
+          "slot0_recall": "25/39",
+          "slot1_recall": "26/35"
+        },
+        "channels": {
+          "email": {
+            "total": 400,
+            "scorable": 236,
+            "positive": 50,
+            "unpos": 37,
+            "caught": 19,
+            "all_caught": 29,
+            "quiet": 186,
+            "falsewake": 3,
+            "extras": 3,
+            "exact": 212,
+            "slot0_recall": "11/23",
+            "slot1_recall": "8/14"
+          },
+          "Slack": {
+            "total": 400,
+            "scorable": 291,
+            "positive": 43,
+            "unpos": 37,
+            "caught": 32,
+            "all_caught": 38,
+            "quiet": 248,
+            "falsewake": 12,
+            "extras": 12,
+            "exact": 274,
+            "slot0_recall": "14/16",
+            "slot1_recall": "18/21"
+          }
+        },
+        "roi": {
+          "n": 800,
+          "wall_s": 194.9,
+          "p50_ms": 2634.5,
+          "p95_ms": 2899.4,
+          "input_tokens": 917054,
+          "output_tokens": 1600,
+          "est_usd": 0.1384,
+          "usd_per_1k": 0.1729
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            0.5541,
+            0.7568
+          ],
+          "falsewake": [
+            0.0184,
+            0.053
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9999846220016481,
+          "caught": 4,
+          "falsewake": 0
+        }
+      },
+      "qwen4b_order_aug_s31": {
+        "threshold": 0.999876618385315,
+        "metrics": {
+          "total": 800,
+          "scorable": 527,
+          "positive": 93,
+          "unpos": 74,
+          "caught": 1,
+          "all_caught": 1,
+          "quiet": 434,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 435,
+          "slot0_recall": "1/39",
+          "slot1_recall": "0/35"
+        },
+        "channels": {
+          "email": {
+            "total": 400,
+            "scorable": 236,
+            "positive": 50,
+            "unpos": 37,
+            "caught": 0,
+            "all_caught": 0,
+            "quiet": 186,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 186,
+            "slot0_recall": "0/23",
+            "slot1_recall": "0/14"
+          },
+          "Slack": {
+            "total": 400,
+            "scorable": 291,
+            "positive": 43,
+            "unpos": 37,
+            "caught": 1,
+            "all_caught": 1,
+            "quiet": 248,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 249,
+            "slot0_recall": "1/16",
+            "slot1_recall": "0/21"
+          }
+        },
+        "roi": {
+          "n": 800,
+          "wall_s": 212.5,
+          "p50_ms": 2725.3,
+          "p95_ms": 3038.0,
+          "input_tokens": 754796,
+          "output_tokens": 1600,
+          "est_usd": 0.1139,
+          "usd_per_1k": 0.1424
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            -0.0541,
+            0.027
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.9953904151916505,
+          "caught": 2,
+          "falsewake": 0
+        }
+      },
+      "qwen4b_sym_s31": {
+        "threshold": 0.1645164638757706,
+        "metrics": {
+          "total": 800,
+          "scorable": 527,
+          "positive": 93,
+          "unpos": 74,
+          "caught": 6,
+          "all_caught": 12,
+          "quiet": 434,
+          "falsewake": 0,
+          "extras": 0,
+          "exact": 446,
+          "slot0_recall": "4/39",
+          "slot1_recall": "2/35"
+        },
+        "channels": {
+          "email": {
+            "total": 400,
+            "scorable": 236,
+            "positive": 50,
+            "unpos": 37,
+            "caught": 2,
+            "all_caught": 6,
+            "quiet": 186,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 192,
+            "slot0_recall": "2/23",
+            "slot1_recall": "0/14"
+          },
+          "Slack": {
+            "total": 400,
+            "scorable": 291,
+            "positive": 43,
+            "unpos": 37,
+            "caught": 4,
+            "all_caught": 6,
+            "quiet": 248,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 254,
+            "slot0_recall": "2/16",
+            "slot1_recall": "2/21"
+          }
+        },
+        "roi": {
+          "n": 800,
+          "wall_s": 214.7,
+          "p50_ms": 2787.6,
+          "p95_ms": 2947.2,
+          "input_tokens": 775568,
+          "output_tokens": 1600,
+          "est_usd": 0.1171,
+          "usd_per_1k": 0.1463
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            -0.0135,
+            0.1216
+          ],
+          "falsewake": [
+            0.0,
+            0.0
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.1645164638757706,
+          "caught": 6,
+          "falsewake": 0
+        }
+      },
+      "qwen4b_sym_s42": {
+        "threshold": 0.6791787147521974,
+        "metrics": {
+          "total": 800,
+          "scorable": 527,
+          "positive": 93,
+          "unpos": 74,
+          "caught": 1,
+          "all_caught": 3,
+          "quiet": 434,
+          "falsewake": 2,
+          "extras": 2,
+          "exact": 435,
+          "slot0_recall": "1/39",
+          "slot1_recall": "0/35"
+        },
+        "channels": {
+          "email": {
+            "total": 400,
+            "scorable": 236,
+            "positive": 50,
+            "unpos": 37,
+            "caught": 0,
+            "all_caught": 1,
+            "quiet": 186,
+            "falsewake": 0,
+            "extras": 0,
+            "exact": 187,
+            "slot0_recall": "0/23",
+            "slot1_recall": "0/14"
+          },
+          "Slack": {
+            "total": 400,
+            "scorable": 291,
+            "positive": 43,
+            "unpos": 37,
+            "caught": 1,
+            "all_caught": 2,
+            "quiet": 248,
+            "falsewake": 2,
+            "extras": 2,
+            "exact": 248,
+            "slot0_recall": "1/16",
+            "slot1_recall": "0/21"
+          }
+        },
+        "roi": {
+          "n": 800,
+          "wall_s": 214.8,
+          "p50_ms": 2811.2,
+          "p95_ms": 3116.1,
+          "input_tokens": 775568,
+          "output_tokens": 1600,
+          "est_usd": 0.1171,
+          "usd_per_1k": 0.1463
+        },
+        "ci95_vs_zero_or_jev": {
+          "recall": [
+            -0.0541,
+            0.027
+          ],
+          "falsewake": [
+            0.0,
+            0.0115
+          ]
+        },
+        "retrospective_0fw": {
+          "threshold": 0.880797028541565,
+          "caught": 0,
+          "falsewake": 0
+        }
+      }
+    }
+  }
+}

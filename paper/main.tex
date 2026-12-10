@@ -1,0 +1,305 @@
+\ifx\XeTeXversion\undefined\pdfoutput=1\fi
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  frame=single,
+  backgroundcolor=\color{gray!6},
+  rulecolor=\color{gray!35},
+  xleftmargin=4pt,
+  xrightmargin=4pt
+}
+
+\title{\textbf{WakeSym: Candidate-Centric Symmetric Decision Models\\for Multi-Agent Wake Routing}}
+
+\author{
+  Daniel Petro \\
+  Independent Researcher
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Always-on AI colleagues monitoring shared Slack channels and email threads must decide \emph{when to contribute at all}---and which specialist agent owns an incoming message---before generating a reply, amidst streams where roughly 95\% of messages require silence. We diagnose a severe structural failure mode in multi-agent wake routing: representing candidate rosters as an ordered list and concatenated role string induces \textbf{candidate-order collapse}. Even zero-shot \texttt{Inkling-2-Mini} shows an $8\times$ slot-0 primacy skew, and prior LoRA tuning (\texttt{wake-binary-v1}) suffers 55/616 permutation flips ($\max|\Delta p|=0.997$) and 0/14 collapse on slot~2 when generalizing to $K=3$ rosters. Crucially, order-permutation data augmentation on a flat prompt fails to cure instability, leaving 42/616 flips on \texttt{Inkling-2-Mini} and 24/616 flips on \texttt{Qwen3.5-4B} ($\max|\Delta p|=0.979$).
+
+We introduce \textbf{WakeSym}, a candidate-centric symmetric representation isolating each evaluated agent (\texttt{candidate:\{name, role\}}) against canonically sorted \texttt{other\_candidates} with single-token logprob scoring (\texttt{choice\#A|B}). By construction, WakeSym is bit-for-bit invariant to roster order for any $K$ (0/616 flips, $\max|\Delta p|=0.0000$). Across five frozen benchmarks (1,296 held-out turns, including a new $K=3$ real archived email suite) and a $2\times 2$ multi-seed study, \texttt{WakeSym-Mini} catches 7.5/10 real silent-role turns (vs.\ 0/10 for production Jev and 2/10 for 594B \texttt{Inkling-2-Small}), reaches 18.5/32 mean (20/32 peak) at exact 0 false wakes on real $K=3$ emails (outperforming 594B and 397B zero-shot at $2.0$--$2.8\times$ lower cost), and beats the \texttt{prev\_agent+?} shortcut on 800 real follow-ups. Exported Apache-2.0 4-bit MLX and \texttt{Q4\_K\_M} GGUF \texttt{WakeSym-4B} edge weights run in 402--806\,ms on Apple Silicon with 94.93\% hosted parity at \$0/1k API cost.
+\end{abstract}
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Deploying autonomous AI colleagues directly inside company Slack channels and email lists introduces an asymmetric gating problem that precedes text generation. As highlighted by \textsc{Opera-1}~\citep{qin2026opera1}, post-training open-weight models on team communication history can produce replies preferred over frontier APIs when the agent is \emph{told when to speak}, yet an autonomous colleague must also \emph{``decide when to contribute at all''} amidst streams where $\sim$95\% of messages are human-to-human exchanges, acknowledgments, or updates requiring silence. Running a generative colleague model on every ambient message is both economically prohibitive (\$1--\$100 per 1,000 replies~\citep{qin2026opera1}) and operationally disruptive whenever false wakes interrupt human threads.
+
+In practice, multi-agent wake routing requires solving four simultaneous constraints:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Ultra-low false-wake calibration.} Staying silent on human-to-human replies, thanks, deferrals, and out-of-scope asks is mandatory; a single noisy threshold can flood a team channel.
+  \item \textbf{First-time (silent-agent) role routing.} When an agent has never spoken in a thread and is not \texttt{@mentioned}, simple conversational shortcuts (e.g., waking the previous agent speaker on a question mark) achieve exactly 0\% recall. The gate must match incoming tasks to standing responsibilities.
+  \item \textbf{Strict roster-order invariance across variable $K$.} Whether an organization registers its agents as \texttt{[Mica, Tern, Vole]} or \texttt{[Vole, Mica, Tern]}, routing decisions must not change. Position bias in LLM multiple-choice and pairwise judging is well documented~\citep{zheng2023judging,pezeshkpour2024large,zheng2024large,liu2024lost}, yet standard mitigations rely on data augmentation rather than architectural symmetry.
+  \item \textbf{Low marginal cost and clean probability calibration.} A dedicated single-token decision gate~\citep{petro2026checkhound} enables exact threshold calibration on development splits at \$0.07--\$0.29 per 1,000 turns without brittle JSON generation.
+\end{enumerate}
+
+Our contributions are:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Diagnosis of flat-prompt position collapse and $K=3$ slot-2 failure (\S\ref{sec:method}, \S\ref{sec:order}).} We show that concatenating all candidates into a shared \texttt{agentRole} + \texttt{participants} prompt induces primacy bias even zero-shot, amplifies under fine-tuning into 55/616 permutation flips, and causes complete 0/14 slot-2 collapse when moving from $K=2$ training rosters to $K=3$ evaluation rosters.
+  \item \textbf{Negative result on order-permutation augmentation (\S\ref{sec:results}).} Across a controlled $2\times 2$ study on looped MoE \texttt{Inkling-2-Mini} and dense \texttt{Qwen3.5-4B}, doubling training views with reversed candidate rosters (\texttt{flat+aug}) still leaves 42/616 flips (Mini) and 24/616 flips (4B), with worst-case probability swings up to 0.979 and collapsed prospective recall on real archives.
+  \item \textbf{WakeSym: candidate-centric architectural symmetry (\S\ref{sec:method}).} Factorizing each candidate evaluation into \texttt{candidate:\{name, role\}} plus canonically sorted \texttt{other\_candidates} guarantees \textbf{0/616 decision flips} ($\max|\Delta p|=0.0000$) bit-for-bit across all $K=2$ reversals and $K=3$ rotations, and generalizes cleanly to $K=3$ rosters without slot collapse.
+  \item \textbf{Five-benchmark evaluation including a new real $K=3$ email-opener suite (\S\ref{sec:benchmarks}, \S\ref{sec:results}).} We introduce \texttt{wake\_archive\_k3\_email} (160 real archived mailing-list emails spanning thread-openers and replies with $K=3$ silent roles, 90.0\% blind Astra+Opus confirmation agreement, 32 real email positives), benchmark against zero-shot 397B \texttt{Qwen3.5-397B-A17B} and 594B \texttt{Inkling-2-Small}, and release a zero-dependency local evaluator plus a 100-case blind human-audit packet.
+\end{itemize}
+
+% =============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Autonomous workplace colleagues and selective gating.}
+\textsc{Opera-1}~\citep{qin2026opera1} post-trains open-weight models (\texttt{Inkling-2-Small}, \texttt{Kimi K3.1 Pro}, \texttt{GLM-5.3-Flash}) on Tinker with GRPO to generate colleague-grade Slack messages given context banks and explicit turn triggers, explicitly noting that deciding \emph{when to contribute at all} remains an open frontier. \textsc{Checkhound}~\citep{petro2026checkhound} demonstrates that compact LoRA-adapted single/two-token logprob decision models (\texttt{Inkling-2-Mini} and dense \texttt{Qwen3.5-4B}) outperform zero-shot 397B--594B judges on calibrated runtime action gating. Selective classification~\citep{geifman2017selective} and LLM routing~\citep{ong2025routellm} study abstention and model selection, whereas multi-agent wake routing requires set-valued decisions ($\mathcal{P}(\{1,\dots,K\})$, including the empty set $\emptyset$ and multi-agent wakes) under standing role descriptions.
+
+\paragraph{Order sensitivity and permutation invariance.}
+LLMs exhibit strong option-order and primacy biases in multiple-choice QA and pairwise evaluation~\citep{zheng2023judging,pezeshkpour2024large,zheng2024large,liu2024lost}. Standard mitigations average probabilities across $K!$ permutations at test time (incurring $K!$ inference cost) or augment training data with shuffled prompts. Inspired by permutation-invariant set architectures~\citep{zaheer2017deep}, WakeSym achieves exact invariance at $O(K)$ inference cost (one forward pass per candidate, identical to naive per-candidate scoring) by canonicalizing the prompt relative to the evaluated candidate.
+
+% =============================================================================
+\section{Problem Formulation and WakeSym Architecture}
+\label{sec:method}
+
+Let $x = (c, d, H, m, \mathcal{A})$ denote a visible conversation snapshot, where $c \in \{\texttt{email}, \texttt{Slack}\}$ is the channel, $d$ is delivery metadata (channel name, mailing list, subject, or standing assignments), $H$ is the recent message history, $m$ is the incoming message, and $\mathcal{A} = \{(a_1, r_1), \dots, (a_K, r_K)\}$ is the set of $K$ eligible agents with names $a_i$ and standing role descriptions $r_i$. A wake router outputs a subset $\hat{W}(x) \subseteq \{a_1, \dots, a_K\}$, where $\hat{W}(x) = \emptyset$ denotes staying silent.
+
+\subsection{Why Flat Prompts Fail Under Reordering}
+In the prior baseline representation (\texttt{flat}), scoring candidate $a_i$ serializes all $K$ agents into an ordered list \texttt{participants = [$a_1, \dots, a_K$]} and concatenates all roles into a single string \texttt{agentRole = "$a_1$ handles $r_1$, $\dots$, $a_K$ handles $r_K$"}. This creates two structural defects:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Positional asymmetry:} Candidate $a_1$ always appears at the head of \texttt{participants} and \texttt{agentRole}, while $a_2$ and $a_3$ sit deeper inside a comma-delimited string.
+  \item \textbf{Poor $K$-generalization:} Models trained primarily on $K=2$ flat strings learn positional attention patterns over slots 0 and 1 that fail catastrophically when a third clause ($a_3$) appears at test time.
+\end{enumerate}
+
+\subsection{Candidate-Centric Symmetric Representation (\texttt{sym})}
+For each candidate $(a_i, r_i) \in \mathcal{A}$, WakeSym constructs a canonical ego-centric JSON payload:
+\begin{lstlisting}
+{
+  "channel": "email",
+  "delivery": {"list": "ubuntu-users", "subject": "..."},
+  "candidate": {"name": a_i, "role": r_i},
+  "other_candidates": sorted(
+      [{"name": a_j, "role": r_j} for j != i],
+      key=lambda x: (x["name"], x["role"])
+  ),
+  "history": [{"speaker": ..., "kind": "person|agent", "text": ...}],
+  "incoming": {"speaker": ..., "kind": "person", "text": ...}
+}
+\end{lstlisting}
+\paragraph{Exact permutation invariance.} For any permutation $\pi \in S_K$ of the input roster $\mathcal{A}$, the multiset $\mathcal{A} \setminus \{(a_i, r_i)\}$ is unchanged, so sorting \texttt{other\_candidates} by \texttt{(name, role)} produces a \textbf{bit-for-bit identical token sequence} for every candidate $a_i$ and any $K \ge 1$. Inference remains $O(K)$ (parallelized across candidates) with zero extra passes.
+
+\subsection{Single-Token Targeted Logprob Scoring and Prospective Calibration}
+Following Checkhound~\citep{petro2026checkhound}, we condition on the assistant prefix \texttt{choice\#} and extract single-token targeted prompt log-probabilities for \texttt{A} (wake) and \texttt{B} (stay silent) in one forward pass (\texttt{max\_tokens=1}, \texttt{temperature=0}), yielding
+\[
+  p_{\theta}(a_i \mid x) = \frac{\exp(\ell_{\theta}(\texttt{A}))}{\exp(\ell_{\theta}(\texttt{A})) + \exp(\ell_{\theta}(\texttt{B}))}.
+\]
+To eliminate threshold overfitting, for every benchmark we freeze a single decision cutoff $\tau$ \emph{strictly on the development split} as the lowest threshold achieving at most $B_{\mathrm{dev}}$ false wakes on scorable quiet development turns ($B_{\mathrm{dev}} = 0$, matching Jev's observed false-wake rate on every development split), and evaluate $\hat{W}(x) = \{a_i : p_\theta(a_i \mid x) \ge \tau\}$ once on the held-out confirmation/reserved split.
+
+% =============================================================================
+\section{Training Corpus and Five Frozen Benchmarks}
+\label{sec:benchmarks}
+
+\subsection{Zero-Leakage Training Set (360 Cases)}
+We construct a frozen 360-case corpus (\texttt{train.json}, SHA-256 \texttt{9e7db73e43c7fcb6}; 183 Slack, 177 email; 187 positive, 173 quiet; balanced slots $\{0:98, 1:102, 2:1\}$):
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Converted workplace follow-ups (168 cases):} Existing synthetic multi-agent threads covering direct follow-ups, DMs, quotes, \texttt{To/Cc} addressing, mixed addressees, and multi-agent wakes.
+  \item \textbf{Domain-disjoint 4-way minimal pairs (144 cases):} 36 newly authored engineering/ops/business families $\times$ 4 variants (Agent A owns, Agent B owns via rotated duties, Human/out-of-scope owns, Quiet update/deferral/acknowledgment), including statement-phrased requests (no \texttt{?}) and shortcut-breaker histories where an agent spoke earlier before a human-to-human question.
+  \item \textbf{Support-thread and $K=3$ contrasts (48 cases):} 24 email thread-openers vs.\ human-to-human replies and 24 Slack technical requests vs.\ chatter, including 4 three-candidate ($K=3$) examples and 2 dual-agent requests.
+\end{itemize}
+Programmatic assertions verify \textbf{zero ID overlap and zero normalized-text overlap} against every development and confirmation/reserved split of all five benchmarks.
+
+\subsection{Five Held-Out Benchmarks (1,296 Confirmation/Reserved Turns)}
+Table~\ref{tab:benchmarks} summarizes our five frozen evaluation suites. All five use blind dual-reviewer consensus labels from \texttt{GPT-6.2 Astra} and \texttt{Claude Opus 5.5} (each blind to the other and to all model scores); only exact non-ambiguous agreements enter primary scoring.
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Benchmark} & \textbf{Source} & \textbf{Channel} & $K$ & \textbf{Dev / Test} & \textbf{Agreed} & \textbf{Unnamed Pos} & \textbf{Quiet} \\
+\midrule
+\texttt{wake\_archive\_silent\_roles} & Real archives & Email + Slack & 2 & 80 / 240 & 219 (91.3\%) & 10 (10 Slack) & 209 \\
+\texttt{wake\_archive\_k3\_email} (new) & Real mailing lists & Email (openers+replies) & 3 & 40 / 120 & 108 (90.0\%) & 32 (32 Email) & 76 \\
+\texttt{silent\_new\_task} & Synthetic 4-way & Email + Slack (50/50) & 2 & 32 / 96 & 96 (100\%) & 48 (24E / 24S) & 48 \\
+\texttt{wake\_challenge} & Hand-authored & Email + Slack (50/50) & 2 & 40 / 40 & 38 (95.0\%) & 15 (7E / 8S) & 18 \\
+\texttt{wake\_confirmation} & Real archives & Email + Slack & 2 & 200 / 800 & 527 (65.9\%) & 74 (37E / 37S) & 434 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Summary of the five frozen Bet B benchmarks.} \texttt{wake\_archive\_k3\_email} closes two gaps in prior work: real archived email silent-role recall (32 agreed positives across slots $\{0:8, 1:11, 2:14\}$) and out-of-distribution $K=3$ candidate rosters.}
+\label{tab:benchmarks}
+\end{table}
+
+\paragraph{New real $K=3$ email benchmark (\texttt{wake\_archive\_k3\_email}).}
+Prior real-archive silent-role sampling (\texttt{wake\_archive\_silent\_roles}) required reply chains of length $\ge 2$, which filtered out thread-opening mailing-list questions and yielded 0/120 email positives. We construct a strictly thread-hash- and text-disjoint benchmark from 2023--2024 public archives of \texttt{gcc-help} (40 dev), \texttt{ubuntu-users} (90 confirmation), and \texttt{libc-help} (30 confirmation), stratified 50/50 between strict thread-openers (\texttt{len(chain)==1}, no \texttt{Re:} or \texttt{In-Reply-To}) and human-to-human replies (\texttt{len(chain)>=2}), with $K=3$ silent candidates (\texttt{Mica}, \texttt{Tern}, \texttt{Vole}) assigned three non-overlapping domain roles per list via deterministic hash rotation. Blind Astra and Opus reviewers achieved 90.0\% exact agreement on confirmation (108/120 agreed, 11 disagreements, 1 ambiguous), yielding 32 real email positives balanced across all three slots ($\{0:8, 1:11, 2:14\}$) and 76 quiet turns.
+
+% =============================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+We run a controlled $2\times 2$ factorial over \textbf{architecture} (\{\texttt{Inkling-2-Mini} looped MoE, dense open-weight \texttt{Qwen/Qwen3.5-4B}\}) and \textbf{representation} (\{\texttt{flat+aug} with 2$\times$ reversed-order augmentation, \texttt{sym} candidate-centric symmetry\}), training two independent random seeds (\texttt{s31}, \texttt{s42}) for both \texttt{sym} architectures on Tinker~\citep{thinkingmachines2026inkling}. All runs use standard cross-entropy LoRA~\citep{hu2022lora} (\texttt{rank=8} on Mini, \texttt{rank=16} on Qwen3.5-4B, \texttt{train\_unembed=False}, \texttt{lr=3e-4}, batch size 24, 3 epochs; 93 optimizer steps for \texttt{sym}, 183 steps for $2\times$ \texttt{flat+aug}). Training takes 12--14 minutes per \texttt{Qwen3.5-4B} \texttt{sym} run and 21--23 minutes per \texttt{Inkling-2-Mini} \texttt{sym} run.
+
+We compare against six baselines: (i) the \texttt{prev\_agent+?} shortcut rule, (ii) \texttt{Jev} (HeyAgents' production routing policy), (iii) zero-shot \texttt{Inkling-2-Mini} (\texttt{flat} and \texttt{sym}), (iv) zero-shot \texttt{Qwen3.5-4B} (\texttt{flat} and \texttt{sym}), (v) zero-shot frontier 594B \texttt{Inkling-2-Small} (\texttt{sym}, Opera-1's base model), (vi) zero-shot frontier 397B \texttt{Qwen/Qwen3.5-397B-A17B} (\texttt{sym}), and (vii) the prior single-role adapter \texttt{wake-binary-v1}. Inference economics use uncached Tinker list rates (\$/1M prefill / sample: Mini 0.15/0.50, Qwen3.5-4B 0.15/0.45, Inkling-2-Small 0.30/1.00, Qwen3.5-397B 0.50/1.50; Jev 0.042 input).
+
+% =============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Candidate-Order Invariance and Out-of-Distribution $K=3$ Slot Collapse}
+\label{sec:order}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth,alt={Two-panel bar chart of the 616-turn permutation audit comparing total decision flip rate and worst-case probability swing across flat-prompt, order-augmented, and WakeSym models; WakeSym achieves 0.0 percent flips and 0.000 max probability delta on both Inkling-2-Mini and Qwen3.5-4B.}]{figures/fig2_order_invariance.pdf}
+  \caption{\textbf{Full Permutation Audit Across 616 Held-Out Turns.} We evaluate every trained model under candidate reversal (\texttt{rev}) on \texttt{wake\_archive\_silent\_roles} (240), \texttt{wake\_archive\_k3\_email} (120), \texttt{silent\_new\_task} (96), and \texttt{wake\_challenge} (40), plus cyclic rotation (\texttt{rot1}) on $K=3$ \texttt{wake\_archive\_k3\_email} (120). Order-permutation augmentation on a flat prompt fails on both architectures; WakeSym guarantees 0/616 flips and $\max|\Delta p|=0.0000$.}
+  \label{fig:order}
+\end{figure}
+
+Figure~\ref{fig:order} presents our full 616-turn permutation audit. Under the prior flat prompt, \texttt{wake-binary-v1} flips \textbf{55/616 (8.9\%)} decisions ($\max|\Delta p|=0.997$). Crucially, \textbf{doubling the training set with both candidate orders fails to eliminate instability on either architecture}: \texttt{Mini flat+aug} still flips \textbf{42/616 (6.8\%)} decisions ($\max|\Delta p|=0.930$) and \texttt{Qwen4B flat+aug} still flips \textbf{24/616 (3.9\%)} ($\max|\Delta p|=0.979$). By contrast, every \texttt{WakeSym} model (\texttt{Mini sym} seeds 31 \& 42; \texttt{Qwen4B sym} seeds 31 \& 42) achieves \textbf{0/616 (0.00\%) flips} with $\max|\Delta p|=0.0000$ verified bit-for-bit.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth,alt={Grouped bar chart of per-slot recall across Slot 0, Slot 1, and Slot 2 on the K=3 real archived email benchmark, showing flat-prompt Mini models collapsing to 0 percent on Slot 2 while candidate-centric WakeSym-Mini and WakeSym-4B balance recall across all three slots.}]{figures/fig3_k3_slot_collapse.pdf}
+  \caption{\textbf{Out-of-Distribution $K=3$ Slot Collapse on Real Archived Emails (\texttt{wake\_archive\_k3\_email}).} Every flat-prompt Mini model---including order-augmented \texttt{Mini flat+aug}---collapses to \textbf{0/14 (0\%)} recall on Slot~2. Both \texttt{WakeSym-Mini} and \texttt{WakeSym-4B} generalize smoothly across all three slots with 0/240 \texttt{rev}+\texttt{rot1} flips.}
+  \label{fig:k3}
+\end{figure}
+
+The structural advantage becomes even sharper out-of-distribution on $K=3$ rosters (Figure~\ref{fig:k3}). Because training data is dominated by $K=2$ pairs, every flat-prompt Mini variant---\texttt{Base Mini (flat)}, \texttt{wake-binary-v1}, and even \texttt{Mini flat+aug}---scores \textbf{0/14 (0\%)} on Slot~2 of \texttt{wake\_archive\_k3\_email}. \texttt{WakeSym-Mini} (2 seeds) and \texttt{WakeSym-4B} (2 seeds) instead achieve balanced recall across all three slots (Slot~0: 50--75\%, Slot~1: 36--73\%, Slot~2: 36--43\%) with zero flips under both \texttt{rev} and \texttt{rot1}.
+
+\subsection{Five-Benchmark Prospective Scorecard and Frontier Comparison}
+
+Table~\ref{tab:main} reports prospective development-calibrated performance and retrospective 0-false-wake recall across all five frozen benchmarks; Figures~\ref{fig:pareto} and~\ref{fig:factorial} visualize the cost-vs-quality Pareto frontier and the $2\times 2$ factorial across suites.
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Real Silent $K{=}2$} & \textbf{Real Email $K{=}3$} & \textbf{4-Way Silent} & \textbf{Challenge} & \textbf{Real Mixed} & \textbf{Flips} \\
+ & Caught / FW (@0fw) & Caught / FW (@0fw) & Caught / FW (Fam) & Caught / FW (@0fw) & Caught / FW (Exact) & (616) \\
+\midrule
+\texttt{prev\_agent+?} rule & 0/10 $|$ 0/209 (--) & 0/32 $|$ 0/76 (--) & 0/48 $|$ 0/48 (0/24) & 2/15 $|$ 6/18 (--) & 44/74 $|$ 25/434 (466) & -- \\
+Jev (HeyAgents) & 0/10 $|$ 0/209 (0) & -- & 0/48 $|$ 0/48 (0/24) & 1/15 $|$ 0/18 (1) & 2/74 $|$ 0/434 (443) & -- \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Zero-Shot Baselines (Open-Weight \& Frontier)}} \\
+Base Mini (\texttt{flat}) & 0/10 $|$ 0/209 (1) & 4/32 $|$ 11/76 (0) & 18/48 $|$ 15/48 (0/24) & 1/15 $|$ 0/18 (2) & 0/74 $|$ 6/434 (431) & -- \\
+Base Mini (\texttt{sym}) & 0/10 $|$ 0/209 (1) & 1/32 $|$ 3/76 (0) & 8/48 $|$ 1/48 (1/24) & 3/15 $|$ 1/18 (1) & 1/74 $|$ 2/434 (433) & 0 \\
+Qwen3.5-4B (\texttt{sym}) & 0/10 $|$ 0/209 (0) & 0/32 $|$ 0/76 (1) & 5/48 $|$ 2/48 (0/24) & 0/15 $|$ 0/18 (1) & 0/74 $|$ 3/434 (431) & 0 \\
+Inkling-2-Small 594B (\texttt{sym}) & 2/10 $|$ 7/209 (2) & 20/32 $|$ 2/76 (12) & 39/48 $|$ 5/48 (12/24) & 7/15 $|$ 0/18 (9) & 13/74 $|$ 0/434 (450) & 0 \\
+Qwen3.5-397B (\texttt{sym}) & 6/10 $|$ 0/209 (7) & \textbf{26/32} $|$ 3/76 (10) & 33/48 $|$ 2/48 (12/24) & 4/15 $|$ 0/18 (11) & 2/74 $|$ 1/434 (437) & 0 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Trained Flat-Prompt Baselines \& Order-Augmentation Ablations}} \\
+\texttt{wake-binary-v1} (Mini flat) & 4/10 $|$ 2/209 (3) & 6/32 $|$ 1/76 (1) & 47/48 $|$ 10/48 (13/24) & 14/15 $|$ 2/18 (14) & 19/74 $|$ 2/434 (462) & 55 \\
+\texttt{Mini flat+aug} (s31) & 0/10 $|$ 0/209 (3) & 6/32 $|$ 2/76 (2) & 47/48 $|$ 11/48 (14/24) & 10/15 $|$ 0/18 (14) & 0/74 $|$ 0/434 (434) & 42 \\
+\texttt{Qwen4B flat+aug} (s31) & 0/10 $|$ 0/209 (5) & 12/32 $|$ 6/76 (2) & 38/48 $|$ 4/48 (16/24) & 14/15 $|$ 0/18 (14) & 1/74 $|$ 0/434 (435) & 24 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{WakeSym (Candidate-Centric Symmetric LoRA --- Ours)}} \\
+\texttt{WakeSym-Mini} (s31) & 7/10 $|$ 2/209 (6) & 13/32 $|$ \textbf{0/76} (17) & \textbf{45/48} $|$ 4/48 (\textbf{19/24}) & \textbf{15/15} $|$ 2/18 (\textbf{15}) & 45/74 $|$ 10/434 (484) & \textbf{0} \\
+\texttt{WakeSym-Mini} (s42) & \textbf{8/10} $|$ 2/209 (\textbf{8}) & 16/32 $|$ \textbf{0/76} (\textbf{20}) & 34/48 $|$ 4/48 (12/24) & 14/15 $|$ \textbf{0/18} (\textbf{15}) & \textbf{51/74} $|$ 15/434 (\textbf{486}) & \textbf{0} \\
+\texttt{WakeSym-4B} (s31) & 5/10 $|$ 3/209 (1) & 16/32 $|$ 4/76 (1) & 42/48 $|$ 2/48 (18/24) & 10/15 $|$ 1/18 (7) & 6/74 $|$ \textbf{0/434} (446) & \textbf{0} \\
+\texttt{WakeSym-4B} (s42) & 6/10 $|$ 6/209 (4) & 16/32 $|$ 4/76 (3) & 32/48 $|$ \textbf{0/48} (14/24) & 13/15 $|$ 3/18 (8) & 1/74 $|$ 2/434 (435) & \textbf{0} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Five-Benchmark Prospective Scorecard.} Thresholds are frozen on each benchmark's development split at 0 false wakes. \texttt{@0fw} denotes retrospective recall at exact 0 confirmation false wakes; \texttt{Fam} denotes perfect 4-way minimal-pair families (out of 24); \texttt{Exact} is exact wake-set accuracy out of 527 agreed \texttt{wake\_confirmation} turns; \texttt{Flips} sums decision flips across all 616 \texttt{rev}+\texttt{rot1} permutation turns.}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth,alt={Two-panel log-scale cost versus quality Pareto scatter plot showing WakeSym-Mini and WakeSym-4B dominating zero-shot 594B Inkling-2-Small and 397B Qwen3.5-397B at 2.0 to 3.3 times lower inference cost per 1,000 turns on real K=3 emails and 4-way minimal pairs.}]{figures/fig1_pareto_cost.pdf}
+  \caption{\textbf{Quality vs.\ Cost per 1,000 Turns (Log Scale).} Modeled after Figure~6 of Opera-1~\citep{qin2026opera1}. \textbf{A:} On real $K=3$ archived emails at exact 0 false wakes, 2-seed \texttt{WakeSym-Mini} reaches 57.8\% recall (18.5/32; peak 20/32) at \$0.286/1k turns, outperforming zero-shot 594B \texttt{Inkling-2-Small} (37.5\%, \$0.572/1k) and 397B \texttt{Qwen3.5-397B} (31.3\%, \$0.806/1k) at $2.0$--$2.8\times$ lower cost. \textbf{B:} On 4-way minimal pairs, both \texttt{WakeSym-4B} (\$0.081/1k) and \texttt{WakeSym-Mini} (\$0.101/1k) dominate 397B and 594B zero-shot models.}
+  \label{fig:pareto}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth,alt={Grouped bar chart comparing five-benchmark prospective unnamed recall across the 2x2 architecture by representation factorial (Inkling-2-Mini and Qwen3.5-4B with flat-augmented versus candidate-centric symmetric prompts) and zero-shot 594B and 397B frontier baselines.}]{figures/fig4_2x2_factorial.pdf}
+  \caption{\textbf{Five-Benchmark Prospective Recall: $2\times 2$ Architecture $\times$ Symmetry vs.\ 397B--594B Zero-Shot.} Replacing \texttt{flat+aug} with candidate-centric \texttt{sym} unlocks large prospective gains on both architectures across real archives, while \texttt{WakeSym-Mini} outperforms zero-shot 594B \texttt{Inkling-2-Small} on 4 of 5 suites and beats 397B \texttt{Qwen3.5-397B} on 4 of 5 suites.}
+  \label{fig:factorial}
+\end{figure}
+
+Four major patterns emerge:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Specialized WakeSym beats 397B--594B frontier zero-shot at $2.0$--$3.3\times$ lower cost.} On \texttt{wake\_archive\_silent\_roles}, 2-seed \texttt{WakeSym-Mini} catches 7.5/10 (peak 8/10 at 0 fw, 98.2\% exact) at \$0.170/1k vs.\ 2/10 (7/209 fw, \$0.340/1k) for 594B \texttt{Inkling-2-Small} and 6/10 (\$0.481/1k) for 397B \texttt{Qwen3.5-397B}. On \texttt{wake\_archive\_k3\_email}, both \texttt{WakeSym-Mini} seeds achieve \textbf{0/76 (0.0\%) prospective false wakes} with 13/32 and 16/32 caught (\textbf{17/32 and 20/32 at 0 fw}), surpassing both 594B (12/32 @ 0 fw) and 397B (10/32 @ 0 fw) at $2.0$--$2.8\times$ lower cost. On \texttt{wake\_challenge}, \texttt{WakeSym-Mini} achieves 15/15 and 14/15 (both \textbf{15/15 @ 0 fw}) vs.\ 7/15 (594B) and 4/15 (397B). On \texttt{wake\_confirmation}, \texttt{WakeSym-Mini} catches 45/74 and 51/74 (484--486/527 exact) vs.\ 13/74 (594B), 2/74 (397B), and 44/74 (25/434 fw) for \texttt{prev\_agent+?}.
+  \item \textbf{Open-weight dense 4B (\texttt{WakeSym-4B}) is highly competitive and Apache-2.0 redistributable.} Zero-shot \texttt{Qwen3.5-4B} catches 0/10, 0/32, 5/48, 0/15, and 0/74 across the five suites. With WakeSym LoRA training, \texttt{WakeSym-4B} jumps to 5--6/10 on real $K=2$ silent roles, 16/32 on both seeds of real $K=3$ emails, 32--42/48 on 4-way minimal pairs with \textbf{35--36/48 (72.9--75.0\%) at exact 0 false wakes} ($2.5\times$ higher than 397B and 594B), and 10--13/15 on \texttt{wake\_challenge}, at \$0.068--\$0.242/1k turns (or \$0.00 marginal API cost when deployed locally in 4-bit MLX/GGUF).
+  \item \textbf{Architecture $\times$ task nuance.} Looped MoE \texttt{WakeSym-Mini} holds a clear lead over dense \texttt{WakeSym-4B} on noisy real-world archive generalization (\texttt{wake\_archive\_k3\_email} @0fw: 18.5/32 vs.\ 2.0/32; \texttt{wake\_confirmation}: 48.0/74 vs.\ 3.5/74), whereas dense \texttt{WakeSym-4B} exhibits sharper 0-false-wake separation on structured 4-way role rotations (\texttt{silent\_new\_task} @0fw: 35.5/48 vs.\ 9.0/48).
+  \item \textbf{Email recall gap closed.} Across the three email-rich suites, \texttt{WakeSym-Mini} (s31) achieves 24/24 email recall on \texttt{silent\_new\_task}, 7/7 on \texttt{wake\_challenge}, 20/37 with \textbf{0/186 (0.0\%) email false wakes} on \texttt{wake\_confirmation}, and 13--16/32 with \textbf{0/76 (0.0\%) false wakes} on real $K=3$ archived emails.
+\end{enumerate}
+
+\subsection{Local Edge Deployment: 4-Bit MLX and \texttt{Q4\_K\_M} GGUF}
+\label{sec:edge}
+
+To validate sovereign, zero-API-cost edge deployment (matching the Checkhound-4B workflow~\citep{petro2026checkhound}), we exported an Apache-2.0 \texttt{WakeSym-4B} LoRA adapter (\texttt{wakesym-4b-v1-peft}, 123.8\,MiB, 248 LoRA factor pairs), fused it directly onto 4-bit \texttt{mlx-community/Qwen3.5-4B-OptiQ-4bit} in 3.72\,s to produce a standalone Apple Silicon MLX checkpoint (\texttt{wakesym-4b-v1-4bit-mlx}, 3.064\,GiB), and merged/quantized it via \texttt{llama.cpp} into a standalone \texttt{Q4\_K\_M} GGUF (\texttt{wakesym-4b-v1-Q4\_K\_M.gguf}, 2.523\,GiB, 426 tensors) with an Ollama \texttt{Modelfile}.
+
+Table~\ref{tab:edge} compares standalone local 4-bit MLX against its own hosted BF16 Tinker sampler across 216 confirmation turns (552 candidate evaluations) with bit-exact input tokenization (0/15 token mismatches). Across all 552 evaluations, local 4-bit MLX achieves \textbf{94.93\%} binary@0.5 decision parity with hosted BF16 (\textbf{95.56\%} on real $K=3$ emails; \textbf{93.75\%} on 4-way minimal pairs) and \textbf{3.05\,pp} median probability drift, while cutting $K=2$ turn latency by \textbf{$3.6\times$} (805.7\,ms vs.\ 2,874\,ms hosted; 401.6\,ms/candidate) inside 3.83--4.78\,GiB peak Metal VRAM at \$0.00/1k marginal API cost. Prospectively on real $K=3$ archived emails, local 4-bit MLX achieves \textbf{16/32} caught, \textbf{3/76} false wakes, and \textbf{88/108 (81.5\%)} exact wake sets. End-to-end live verification of \texttt{wakesym-4b-v1-Q4\_K\_M.gguf} on \texttt{llama-server} completes in 422--603\,ms per candidate.
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Local 4-Bit MLX Split} & \textbf{Turns (Cands)} & \textbf{Bin@0.5 Parity} & \textbf{Median Drift} & \textbf{Cand / Turn p50} & \textbf{Peak Metal} & \textbf{Prospective Exact} \\
+\midrule
+\texttt{silent\_new\_task} ($K{=}2$) & 96 (192) & 93.75\% & 3.03\,pp & 401.6 / 805.7\,ms & 3.83\,GiB & 61/96 (1/48 fw) \\
+\texttt{wake\_archive\_k3\_email} ($K{=}3$) & 120 (360) & 95.56\% & 3.07\,pp & 993.7 / 3032.1\,ms & 4.78\,GiB & 88/108 (16/32, 3/76 fw) \\
+\textbf{Combined Confirmation} & \textbf{216 (552)} & \textbf{94.93\%} & \textbf{3.05\,pp} & \textbf{1.46--1.63\,s load} & \textbf{$\le$4.78\,GiB} & \textbf{\$0.00 / 1k API} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Local Apple Silicon 4-Bit MLX Parity and Latency (`wakesym-4b-v1-4bit-mlx`, 3.064\,GiB).} Benchmarked directly against its own hosted BF16 Tinker weights (\texttt{wakesym-4b-v1}) with identical token sequences.}
+\label{tab:edge}
+\end{table}
+
+% =============================================================================
+\section{Limitations and Future Work}
+\label{sec:limitations}
+
+We highlight four candid limitations to guide deployment and follow-up work:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Slack false-wake tail on mixed follow-ups.} On \texttt{wake\_confirmation}, \texttt{WakeSym-Mini} achieved 0/186 email false wakes (s31), but incurred 10/248 (s31) and 15/248 (s42) false wakes on Slack with a high-confidence tail (limiting retrospective 0-fw recall to 2--4/74 on that suite). Adding real Slack human-to-human negatives or two-token ownership factorization (\texttt{owner\#Y|N $\rightarrow$ choice\#A|B}) is a concrete next step for strict 0\%-false-wake Slack deployments.
+  \item \textbf{LLM consensus labels await human audit.} All five benchmarks rely on blind \texttt{GPT-6.2 Astra} + \texttt{Claude Opus 5.5} agreement (85--100\% on four suites; 65.9\% on \texttt{wake\_confirmation}). We ship a stratified 100-case blind offline HTML review packet (\nolinkurl{release/bet_b_wake_routing/human_audit_packet.html}) so independent human validation can be audited directly against the consensus labels.
+  \item \textbf{Hosted vs.\ local edge tradeoff.} Tinker remote scoring runs at $\sim$2.2--2.9\,s p50 per turn. Our standalone 4-bit MLX (\texttt{wakesym-4b-v1-4bit-mlx}) and \texttt{Q4\_K\_M} GGUF exports cut $K=2$ latency to $\sim$402--806\,ms on Apple Silicon at \$0.00 API cost (\S\ref{sec:edge}), though closing the remaining noisy-archive gap between dense 4B and looped MoE Mini remains an open opportunity.
+  \item \textbf{End-to-end two-stage colleague evaluation.} Pairing \texttt{WakeSym} as the upstream wake gate with an \textsc{Opera-1}-style colleague response model in live or simulated multi-week Slack/email streams remains future work.
+\end{itemize}
+
+% =============================================================================
+\section{Reproducibility and Artifacts}
+\label{sec:repro}
+
+All scorecards, permutation audits, and figures in this paper are reproducible locally from saved predictions with zero vendor credentials and only the Python standard library:
+\begin{lstlisting}
+python3 release/bet_b_wake_routing/evaluate.py --out release/bet_b_wake_routing/scorecard.json
+(cd release/bet_b_wake_routing && shasum -a 256 -c results.sha256)
+\end{lstlisting}
+Trained Tinker LoRA checkpoints:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \texttt{WakeSym-Mini (s31)}: \nolinkurl{tinker://1c66ed86-8e6c-5522-90ee-61d01cb41392:train:0/sampler_weights/wake-sym-v2}
+  \item \texttt{WakeSym-Mini (s42)}: \nolinkurl{tinker://f4988661-3ce0-57c3-8b48-e62edeea802e:train:0/sampler_weights/mini-sym-s42}
+  \item \texttt{WakeSym-4B (s31)}: \nolinkurl{tinker://4ca63af5-6be5-5be8-8805-f93e59990165:train:0/sampler_weights/qwen4b-sym-s31}
+  \item \texttt{WakeSym-4B (s42)}: \nolinkurl{tinker://ab628f5c-8daa-5cbf-b4ae-85016df6b0eb:train:0/sampler_weights/qwen4b-sym-s42}
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
