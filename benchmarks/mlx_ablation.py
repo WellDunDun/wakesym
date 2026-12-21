@@ -6,7 +6,6 @@ import copy
 import hashlib
 import itertools
 import json
-import math
 import random
 import time
 from collections import Counter
@@ -18,24 +17,6 @@ from wakesym.prompt import SYS_SYM, verify_permutation_invariance
 
 STAGES = ("baseline", "A", "B")
 SEED = 31
-
-
-def decision_rows(mx, lm, ids):
-    """Read two effective rows without changing the embedding or the LM head."""
-    ids = mx.array(ids)
-    if lm.args.tie_word_embeddings:
-        # QuantizedEmbedding gathers and dequantizes with its own scales/biases.
-        return lm.model.embed_tokens(ids), None
-    head = lm.lm_head
-    weight = head.weight[ids]
-    if hasattr(head, "scales"):
-        offsets = head.biases[ids] if getattr(head, "biases", None) is not None else None
-        weight = mx.dequantize(
-            weight, head.scales[ids], offsets,
-            group_size=head.group_size, bits=head.bits, mode=head.mode,
-        )
-    bias = head.bias[ids] if getattr(head, "bias", None) is not None else None
-    return weight, bias
 
 
 class StaticPrefix:
@@ -64,25 +45,23 @@ class Trial(LocalMLXWakeScorer):
 
     stage = "baseline"
 
-    def score_candidate(self, case, cand):
+    def _choice_logits(self, x):
         if self.stage == "baseline":
-            p, ms = super().score_candidate(case, cand)
-        else:
-            mx = self._mx
-            tokens = build_prompt_tokens(self.tokenizer, case, cand)
-            start = time.perf_counter()
-            cache = None
-            if self.stage == "B":
-                tokens, cache = self.prefix.fork(tokens)
-            hidden = self.model.language_model.model(mx.array([tokens]), cache=cache)
-            logits = hidden[0, -1:, :] @ self.rows.T
-            if self.bias is not None:
-                logits = logits + self.bias
-            a, b = logits[0].tolist()
-            ms = 1000 * (time.perf_counter() - start)
-            m = max(a, b)
-            ea, eb = math.exp(a - m), math.exp(b - m)
-            p = ea / (ea + eb)
+            # Keep the original full-vocabulary reference independent of Stage A.
+            logits = self.model(x)[0, -1, :]
+            return logits[self.id_a].item(), logits[self.id_b].item()
+        if self.stage == "B":
+            tokens, cache = self.prefix.fork(x[0].tolist())
+            hidden = self._backbone(self._mx.array([tokens]), cache=cache)
+            rows, bias = self._projection
+            logits = hidden[0, -1:, :] @ rows.T
+            if bias is not None:
+                logits = logits + bias
+            return logits[0].tolist()
+        return super()._choice_logits(x)
+
+    def score_candidate(self, case, cand):
+        p, ms = super().score_candidate(case, cand)
         self.raw[cand["name"]] = p
         return p, ms
 
@@ -99,7 +78,7 @@ class Trial(LocalMLXWakeScorer):
                     cand=list(result["per_candidate_ms"].values()))
 
 
-def schedule(cases):
+def schedule(cases, stages=STAGES):
     jobs = []
     for i, case in enumerate(cases):
         roster = case["candidates"]
@@ -112,16 +91,16 @@ def schedule(cases):
     if {len(c["candidates"]) for c in cases} != {2, 3}:
         raise ValueError("Include both K=2 and K=3 turns")
     random.Random(SEED).shuffle(jobs)
-    rotations = {k: itertools.cycle(itertools.permutations(STAGES)) for k in (2, 3)}
+    rotations = {k: itertools.cycle(itertools.permutations(stages)) for k in (2, 3)}
     for i, case in jobs:
         yield i, case, next(rotations[len(case["candidates"])])
 
 
-def run(model, cases):
+def run(model, cases, stages=STAGES):
     import mlx.core as mx
     import mlx_lm  # Exclude library imports from load time
 
-    jobs = list(schedule(cases))
+    jobs = list(schedule(cases, stages))
     warm = [next(c for c in cases if len(c["candidates"]) == k) for k in (2, 3)]
     mx.synchronize()
     start = time.perf_counter()
@@ -129,32 +108,37 @@ def run(model, cases):
     mx.synchronize()
     meta = dict(load_s=time.perf_counter() - start, device=mx.device_info()["device_name"],
                 mlx=version("mlx"), mlx_lm=mlx_lm.__version__, tokens=[s.id_a, s.id_b])
-    start = time.perf_counter()
-    s.rows, s.bias = decision_rows(mx, s.model.language_model, meta["tokens"])
-    mx.eval(s.rows, s.bias)
-    mx.synchronize()
-    meta["rows_s"] = time.perf_counter() - start
-    start = time.perf_counter()
-    s.prefix = StaticPrefix(s)
-    mx.synchronize()
-    meta["prefix_s"] = time.perf_counter() - start
-    meta["prefix_tokens"] = len(s.prefix.tokens)
-    meta["layers"] = dict(Counter(type(layer).__name__ for layer in s.prefix.layers))
-    meta["row_dtype"] = str(s.rows.dtype).split(".")[-1]
+    if s._projection is None:
+        raise ValueError("Stage A is unavailable for this checkpoint")
+    if "B" in stages:
+        start = time.perf_counter()
+        s.prefix = StaticPrefix(s)
+        mx.synchronize()
+        meta["prefix_s"] = time.perf_counter() - start
+        meta["prefix_tokens"] = len(s.prefix.tokens)
+        meta["layers"] = dict(Counter(type(layer).__name__ for layer in s.prefix.layers))
+    meta["row_dtype"] = str(s._projection[0].dtype).split(".")[-1]
     meta["tied_embedding_bits"] = getattr(s.model.language_model.model.embed_tokens, "bits", None)
     meta["lengths"] = [[len(build_prompt_tokens(s.tokenizer, c, a)) for a in c["candidates"]]
                        for c in cases]
     print(meta, flush=True)
-    for stage in STAGES:
+    for stage in stages:
         for case in warm:
             s.measure(case, stage)
     rows = []
     for j, (i, case, order) in enumerate(jobs):
         results = {stage: s.measure(case, stage) for stage in order}
         rows.append(dict(index=i, k=len(case["candidates"]), results=results))
-        print(j + 1, [round(results[t]["turn"]) for t in STAGES], flush=True)
+        print(j + 1, [round(results[t]["turn"]) for t in stages], flush=True)
     # Compare every dev candidate to a newly prefilled cache, also sandwiching
     # a completely unrelated turn between two uses of the original prefix.
+    isolation = check_isolation(s, cases, warm) if "B" in stages else []
+    with (Path(model) / "model.safetensors").open("rb") as f:
+        meta["safetensors_sha256"] = hashlib.file_digest(f, "sha256").hexdigest()
+    return dict(meta=meta, rows=rows, isolation=isolation)
+
+
+def check_isolation(s, cases, warm):
     original = s.prefix
     isolation = []
     for case in cases:
@@ -166,9 +150,7 @@ def run(model, cases):
         fresh = s.measure(case, "B")["scores"]
         s.prefix = original
         isolation.append(dict(before=before, after=after, fresh=fresh))
-    with (Path(model) / "model.safetensors").open("rb") as f:
-        meta["safetensors_sha256"] = hashlib.file_digest(f, "sha256").hexdigest()
-    return dict(meta=meta, rows=rows, isolation=isolation)
+    return isolation
 
 
 def delta(left, right):
@@ -216,32 +198,36 @@ def compare(rows, stage, operating_point):
     return report
 
 
-def summarize(data):
+def summarize(data, paths=STAGES):
     meta = data["meta"].copy()
     lengths = meta.pop("lengths")
     parity = json.loads((Path(__file__).resolve().parents[1] / "edge/parity_summary.json").read_text())
     checks = data["isolation"]
-    isolation = dict(
-        turns=len(checks),
-        fresh_max_abs_delta_p=max(delta(r["fresh"], r["before"]) for r in checks),
-        intervening_max_abs_delta_p=max(delta(r["after"], r["before"]) for r in checks),
-    )
-    isolation["all_orders_vs_fresh_max_abs_delta_p"] = max(
-        delta(r["results"]["B"]["scores"], checks[r["index"]]["fresh"])
-        for r in data["rows"]
-    )
-    report = dict(model=meta, seed=SEED, isolation=isolation, by_k={})
+    isolation = {}
+    if checks:
+        isolation = dict(
+            turns=len(checks),
+            fresh_max_abs_delta_p=max(delta(r["fresh"], r["before"]) for r in checks),
+            intervening_max_abs_delta_p=max(delta(r["after"], r["before"]) for r in checks),
+        )
+        isolation["all_orders_vs_fresh_max_abs_delta_p"] = max(
+            delta(r["results"]["B"]["scores"], checks[r["index"]]["fresh"])
+            for r in data["rows"]
+        )
+    tolerance = 1e-4 if "B" in paths else 1e-6
+    report = dict(model=meta, seed=SEED, isolation=isolation, by_k={},
+                  limit_abs_delta_p=tolerance)
     for k, suite in ((2, "silent_new_task"), (3, "wake_archive_k3_email")):
         threshold = parity[suite]["local_prospective"]["threshold"]
         rows = [row for row in data["rows"] if row["k"] == k]
         sizes = [v for group in lengths if len(group) == k for v in group]
-        stages = {stage: compare(rows, stage, threshold) for stage in STAGES}
-        for stage in ("A", "B"):
+        stages = {stage: compare(rows, stage, threshold) for stage in paths}
+        for stage in paths[1:]:
             stats = stages[stage]
             ratio = stats["turn_ms"]["p95"] / stages["baseline"]["turn_ms"]["p95"]
             stats["p95_reduction_pct"] = round(100 * (1 - ratio), 3)
             stats["passes"] = (
-                ratio <= 0.9 and stats["max_abs_delta_p"] <= 0.0001
+                ratio <= 0.9 and stats["max_abs_delta_p"] <= tolerance
                 and stats["max_order_delta_p"] == 0
                 and not any(stats["default"].values()) and not any(stats["local"].values())
                 and (stage != "B" or all(
@@ -253,7 +239,7 @@ def summarize(data):
             candidates=k * len(rows), input_tokens_range=[min(sizes), max(sizes)],
             local_threshold=threshold, stages=stages,
         )
-    report["accepted"] = [stage for stage in ("A", "B") if all(
+    report["accepted"] = [stage for stage in paths[1:] if all(
         group["stages"][stage]["passes"] for group in report["by_k"].values()
     )]
     return report
@@ -264,9 +250,14 @@ if __name__ == "__main__":
     parser.add_argument("model", help="Local fused WakeSym-4B v1 MLX directory")
     parser.add_argument("cases", type=Path, help="Development turns as a JSON array")
     parser.add_argument("output", type=Path, help="Aggregate results only")
+    parser.add_argument(
+        "--stage-a-only", action="store_true",
+        help="Compare production to full vocabulary without any prefix cache",
+    )
     args = parser.parse_args()
     cases = json.loads(args.cases.read_text())
-    summary = summarize(run(args.model, cases))
+    paths = ("baseline", "A") if args.stage_a_only else STAGES
+    summary = summarize(run(args.model, cases, paths), paths)
     encoded = json.dumps(cases, sort_keys=True, separators=(",", ":")).encode()
     summary["sample_sha256"] = hashlib.sha256(encoded).hexdigest()
     args.output.write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")

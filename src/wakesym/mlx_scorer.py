@@ -32,6 +32,35 @@ def build_prompt_tokens(tokenizer: Any, case: dict[str, Any], cand: dict[str, An
     return list(tokenizer.encode(prompt, add_special_tokens=False))
 
 
+def _decision_rows(mx: Any, lm: Any, ids: list[int]) -> tuple[Any, Any] | None:
+    """Read the native A/B rows only for standard, unsharded MLX heads."""
+    import mlx.nn as nn
+
+    tied = getattr(getattr(lm, "args", None), "tie_word_embeddings", None)
+    head = getattr(lm, "lm_head", None)
+    if getattr(lm, "sharding_group", None) is not None:
+        return None
+    # Custom subclasses may transform logits beyond a plain affine projection.
+    if tied is True and head is None:
+        embedding = getattr(lm.model, "embed_tokens", None)
+        if type(embedding) in (nn.Embedding, nn.QuantizedEmbedding):
+            # Native gather dequantizes just these rows at the embedding's precision.
+            return embedding(mx.array(ids)), None
+    if tied is not False or type(head) not in (nn.Linear, nn.QuantizedLinear):
+        return None
+
+    indices = mx.array(ids)
+    weight = head.weight[indices]
+    if type(head) is nn.QuantizedLinear:
+        offsets = head.biases[indices] if getattr(head, "biases", None) is not None else None
+        weight = mx.dequantize(
+            weight, head.scales[indices], offsets,
+            group_size=head.group_size, bits=head.bits, mode=head.mode,
+        )
+    bias = head.bias[indices] if getattr(head, "bias", None) is not None else None
+    return weight, bias
+
+
 class LocalMLXWakeScorer:
     """Offline Apple Silicon MLX scorer for WakeSym-4B."""
 
@@ -42,7 +71,6 @@ class LocalMLXWakeScorer:
         t0 = time.perf_counter()
         self.model_id = model_id
         self.model, self.tokenizer = load(model_id)
-        self.load_seconds = time.perf_counter() - t0
         self.tok_a = self.tokenizer.encode("A", add_special_tokens=False)
         self.tok_b = self.tokenizer.encode("B", add_special_tokens=False)
         if len(self.tok_a) != 1 or len(self.tok_b) != 1:
@@ -50,6 +78,27 @@ class LocalMLXWakeScorer:
         self.id_a = self.tok_a[0]
         self.id_b = self.tok_b[0]
         self._mx = mx
+        lm = getattr(self.model, "language_model", self.model)
+        self._backbone = getattr(lm, "model", None)
+        self._projection = None
+        if callable(self._backbone):
+            self._projection = _decision_rows(mx, lm, [self.id_a, self.id_b])
+            if self._projection is not None:
+                mx.eval(*self._projection)
+        self.load_seconds = time.perf_counter() - t0
+
+    def _choice_logits(self, x: Any) -> tuple[float, float]:
+        if self._projection is None:
+            logits = self.model(x)[0, -1, :]
+            return logits[self.id_a].item(), logits[self.id_b].item()
+
+        rows, bias = self._projection
+        hidden = self._backbone(x)
+        logits = hidden[0, -1:, :] @ rows.T
+        if bias is not None:
+            logits = logits + bias
+        a, b = logits[0].tolist()
+        return a, b
 
     def score_candidate(self, case: dict[str, Any], cand: dict[str, Any]) -> tuple[float, float]:
         """Return `(p_wake, latency_ms)` for a single focal candidate."""
@@ -57,10 +106,7 @@ class LocalMLXWakeScorer:
         toks = build_prompt_tokens(self.tokenizer, case, cand)
         t0 = time.perf_counter()
         x = mx.array([toks])
-        logits = self.model(x)[0, -1, :]
-        la = float(logits[self.id_a].item())
-        lb = float(logits[self.id_b].item())
-        mx.eval(logits)
+        la, lb = self._choice_logits(x)
         dt_ms = (time.perf_counter() - t0) * 1000.0
         m = max(la, lb)
         ea, eb = math.exp(la - m), math.exp(lb - m)

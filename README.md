@@ -54,6 +54,8 @@ uvx --from "wakesym[mlx] @ git+https://github.com/WellDunDun/wakesym" \
   wakesym score --cases my_cases.json --out predictions.json
 ```
 
+The [MLX scorer](src/wakesym/mlx_scorer.py) now projects only the final hidden state onto the two A/B rows. Each candidate gets a single full prompt pass. [Development measurements](benchmarks/mlx_ablation.md) explain why prefix caching stays disabled.
+
 ### 3. Run via `llama.cpp` or Ollama (`Q4_K_M` GGUF)
 
 ```bash
@@ -71,7 +73,7 @@ ollama create wakesym-4b-v1 -f edge/Modelfile
 | Artifact | Format / Size | Runtime | Link |
 |---|---|---|---|
 | **WakeSym-4B v1 (PEFT LoRA)** | `123.8 MiB` Rank-16 LoRA (`Qwen3.5-4B`, `lora_alpha=32`, scale 2) | PyTorch / Transformers / PEFT | [`WellDunDun/wakesym-4b-v1`](https://huggingface.co/WellDunDun/wakesym-4b-v1) |
-| **WakeSym-4B v1 (4-bit MLX)** | `3.064 GiB` fused 4-bit | Apple Silicon (`mlx-lm`, `402 ms/cand`) | [`WellDunDun/wakesym-4b-v1-4bit-mlx`](https://huggingface.co/WellDunDun/wakesym-4b-v1-4bit-mlx) |
+| **WakeSym-4B v1 (4-bit MLX)** | `3.064 GiB` fused 4-bit | Apple Silicon (`mlx-lm`, [original K=2 p50 of 402 ms/candidate](edge/parity_summary.json)) | [`WellDunDun/wakesym-4b-v1-4bit-mlx`](https://huggingface.co/WellDunDun/wakesym-4b-v1-4bit-mlx) |
 | **WakeSym-4B v1 (`Q4_K_M` GGUF)** | `2.523 GiB` GGUF + Ollama `Modelfile` | `llama.cpp` / Ollama (`422–603 ms/cand`) | [`WellDunDun/wakesym-4b-v1-GGUF`](https://huggingface.co/WellDunDun/wakesym-4b-v1-GGUF) |
 | **Hosted Tinker Checkpoints** | `Inkling-2-Mini` & `Qwen3.5-4B` (2 seeds each) | Tinker sampler API | See URIs below |
 

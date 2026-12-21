@@ -8,6 +8,7 @@ from types import SimpleNamespace
 import pytest
 
 from wakesym.cli import DEMO_CASES
+from wakesym.mlx_scorer import _decision_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,6 +30,24 @@ def test_all_orders_and_unique_identities(bench):
     assert len({order for i, _, order in jobs if i == 1}) == 6
     with pytest.raises(ValueError, match="distinct"):
         list(bench.schedule([dict(pair, candidates=pair["candidates"] + pair["candidates"][:1])]))
+
+
+def test_stage_a_only_alternates_and_checks_strict_parity(bench):
+    case = DEMO_CASES[0]
+    pair = dict(case, candidates=case["candidates"][:2])
+    paths = ("baseline", "A")
+    rows = []
+    for i, job, order in bench.schedule([pair, case], paths):
+        assert order == (paths if sum(r["index"] == i for r in rows) % 2 == 0 else paths[::-1])
+        k = len(job["candidates"])
+        ref = dict(turn=10, peak=5, cand=[1] * k, scores={"a": 0.2})
+        trial = dict(ref, turn=8, scores={"a": 0.2 + i * 2e-6})
+        rows.append(dict(index=i, k=k, results={"baseline": ref, "A": trial}))
+    data = dict(rows=rows, meta=dict(lengths=[[1, 1], [1, 1, 1]]), isolation=[])
+    summary = bench.summarize(data, paths)
+    assert summary["by_k"]["2"]["stages"]["A"]["passes"]
+    assert not summary["by_k"]["3"]["stages"]["A"]["passes"]
+    assert summary["accepted"] == []
 
 
 def test_parity_uses_raw_scores_but_rounds_before_threshold(bench):
@@ -76,7 +95,7 @@ def test_prefix_mismatch_fails_closed_and_forks_all_state(bench):
     assert (recurrent2.cache, recurrent2.lengths, recurrent2.left_padding) == ([[3], [4]], [2], [0])
 
 
-def test_quantized_tied_rows_leave_vocabulary_intact(bench):
+def test_quantized_tied_rows_leave_vocabulary_intact():
     mx = pytest.importorskip("mlx.core")
     import mlx.nn as nn
 
@@ -84,21 +103,21 @@ def test_quantized_tied_rows_leave_vocabulary_intact(bench):
     lm = SimpleNamespace(args=SimpleNamespace(tie_word_embeddings=True),
                          model=SimpleNamespace(embed_tokens=embedding))
     before = embedding.weight.tolist()
-    rows, bias = bench.decision_rows(mx, lm, [4, 1])
+    rows, bias = _decision_rows(mx, lm, [4, 1])
     assert rows.shape == (2, 64)
     assert rows.tolist() == embedding(mx.array([4, 1])).tolist()
     assert bias is None
     assert embedding.weight.tolist() == before
 
 
-def test_untied_quantized_head_keeps_output_bias(bench):
+def test_untied_quantized_head_keeps_output_bias():
     mx = pytest.importorskip("mlx.core")
     import mlx.nn as nn
 
     head = nn.QuantizedLinear(64, 8, bias=True, group_size=64, bits=4)
     head.bias = mx.arange(8, dtype=mx.float32)
     lm = SimpleNamespace(args=SimpleNamespace(tie_word_embeddings=False), lm_head=head)
-    rows, bias = bench.decision_rows(mx, lm, [6, 2])
+    rows, bias = _decision_rows(mx, lm, [6, 2])
     full = mx.dequantize(head.weight, head.scales, head.biases, group_size=64, bits=4)
     assert rows.tolist() == full[mx.array([6, 2])].tolist()
     assert bias.tolist() == [6, 2]
